@@ -2165,7 +2165,7 @@ body {
 .ml-name { display: block; width: 100%; hyphens: auto; -webkit-hyphens: auto; }
 /* Details: Häkchen wie bei Google */
 #map-details .ml-item[aria-pressed="true"] .ml-img::after {
-  content: "✓"; position: absolute; top: 4px; right: 4px;
+  content: ""; position: absolute; top: 4px; right: 4px;
   display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
   background: var(--primary); color: var(--primary-foreground); font-size: 10px; font-weight: 700;
 }

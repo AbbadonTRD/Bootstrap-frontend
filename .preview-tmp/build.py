@@ -46,7 +46,7 @@ add('▦', 40, 16, 24, 24, rr(12) + f'fillColor={PRIMARY};fontColor=#ffffff;stro
 text('Dashboard', 72, 16, 120, 24, 14, FG, True)
 for i, t in enumerate(['Katzen', 'Bitcoin', 'Wetter', 'Laden', 'Karte']):
     text(t, 220 + i * 80, 16, 70, 24, 13, MUTED, False, 'center')
-btn('☀', 1578, 10, 36, 'outline')
+btn('', 1578, 10, 36, 'outline')
 
 # Hero (Himmel mit Wolken)
 add('Bootstrap Frontend\nKatzen · Bitcoin · Wetter · Ladestationen · Karte', 40, 88, 1574, 260,
@@ -57,7 +57,7 @@ add('● LIVE DATA · 5 APIS', 1440, 112, 150, 22, rr(10) + f'fillColor=#ffffff;
 
 # Reihe 1
 Y = 380
-card(40, Y, 490, 380, 'Zufälliges Katzenbild', 'Ein neues Bild von The Cat API.', '🖼')
+card(40, Y, 490, 380, 'Zufälliges Katzenbild', 'Ein neues Bild von The Cat API.', '')
 empty('Noch kein Bild', 'Klicke auf den Button, um ein Katzenbild zu laden.', 64, Y + 84, 442, 212)
 btn('↻  Neues Katzenbild laden', 64, Y + 320, 442)
 
@@ -71,7 +71,7 @@ badge('CHF', 612, Y + 184, 44, 'outline'); text('CHF ––––––', 822, Y
 text('Noch nicht abgerufen', 596, Y + 228, 300, 20, 12, MUTED)
 btn('↻  Preis abrufen', 596, Y + 320, 442)
 
-card(1104, Y, 510, 380, 'Aktuelles Wetter', 'Ort: Zürich, CH', '⛅')
+card(1104, Y, 510, 380, 'Aktuelles Wetter', 'Ort: Zürich, CH', '')
 for i, (l, v) in enumerate([('Tmax', '–– °C'), ('Tmin', '–– °C'), ('Niederschlag', '–– mm')]):
     x = 1128 + i * 158
     add('', x, Y + 84, 150, 72, rr(16) + f'fillColor=#ffffff;strokeColor={BORDER};')
@@ -82,7 +82,7 @@ btn('↻  Wetter laden', 1128, Y + 320, 462)
 
 # Reihe 2
 Y2 = Y + 412
-card(40, Y2, 770, 460, 'Nächste Strom-Tankstellen', 'Die 5 nächsten öffentlichen Ladestationen.', '⚡')
+card(40, Y2, 770, 460, 'Nächste Strom-Tankstellen', 'Die 5 nächsten öffentlichen Ladestationen.', '')
 badge('Winterthur', 700, Y2 + 24, 86)
 inputrow('Postleitzahl', 'z.B. 8400', 64, Y2 + 84, 722)
 add('', 64, Y2 + 156, 722, 236, rr(16) + f'fillColor=#ffffff;strokeColor={BORDER};')
@@ -95,9 +95,9 @@ for i, d in enumerate(['0.2', '0.2', '0.2', '0.5', '0.5']):
     badge(f'{d} km', 712, yy + 9, 60)
 btn('↻  Ladestationen laden (Winterthur)', 64, Y2 + 404, 722)
 
-card(844, Y2, 770, 460, 'Kartenausschnitt', 'Landeskarte von swisstopo.', '🗺')
+card(844, Y2, 770, 460, 'Kartenausschnitt', 'Landeskarte von swisstopo.', '')
 inputrow('Ort', 'z.B. Luzern', 868, Y2 + 84, 722)
-add('📍 Leaflet-Karte (swisstopo)', 868, Y2 + 156, 722, 236, rr(16) + f'fillColor={MUTEDBG};strokeColor={BORDER};fontColor={MUTED};fontSize=13;{F}')
+add('Leaflet-Karte (swisstopo)', 868, Y2 + 156, 722, 236, rr(16) + f'fillColor={MUTEDBG};strokeColor={BORDER};fontColor={MUTED};fontSize=13;{F}')
 btn('⌖  Karte anzeigen (Zürich)', 868, Y2 + 404, 722)
 
 # Footer

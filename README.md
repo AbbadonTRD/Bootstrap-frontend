@@ -1,10 +1,18 @@
-# Bootstrap Frontend
+<a href="https://bootstrap.duneify.com"><img src="docs/screenshots/banner.webp" alt="Bootstrap Dashboard, a live data dashboard on public APIs" width="100%"></a>
 
-A live data dashboard built with plain HTML, Bootstrap 5.3 and jQuery. It combines five public APIs (cats, Bitcoin, weather, EV charging stations and maps) with Swiss public transport data in a single page, with no build step and no framework.
+<p align="center">
+  <a href="https://bootstrap.duneify.com"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="#highlights">Highlights</a> &nbsp;·&nbsp;
+  <a href="#getting-started">Getting started</a>
+</p>
+
+<br>
+
+A live data dashboard built with plain HTML, Bootstrap 5.3 and jQuery. It combines five public APIs (cats, Bitcoin, weather, EV charging stations and maps) with Swiss public transport in a single page, with no build step and no framework.
 
 **Tiago Cevallos** · Programmier Kurs Oberle
 
-![Dashboard overview in dark mode](docs/screenshots/overview.webp)
+<img src=".github/assets/screens.webp" alt="The dashboard on a desktop browser and on a phone" width="100%">
 
 ## Contents
 

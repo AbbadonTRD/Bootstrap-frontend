@@ -34,7 +34,7 @@ A live data dashboard built with plain HTML, Bootstrap 5.3 and jQuery. It combin
 - **Swiss public transport.** A departures and arrivals board styled as a PowerShell terminal, plus an SBB-style platform display.
 - **Google-Maps-style map layers.** Six map types, seven overlays and a 3D view with terrain and buildings.
 - **Polished UI.** Liquid glass surfaces, a split-flap hero board, a live sky in the weather card, dark and light themes, a command palette and a responsive layout from phone to desktop.
-- **Haptic feedback.** Taps on buttons and toggles give a system tick on iPhone and a short vibration on Android, and scrubbing a chart ticks evenly along the line.
+- **Haptic feedback.** Taps on buttons and toggles give a system tick on iPhone and a short vibration on Android, and scrubbing a chart ticks evenly along the line: on touch devices the chart marker snaps to exactly the points that tick, on every time range.
 
 ## Features
 
@@ -45,12 +45,12 @@ A live data dashboard built with plain HTML, Bootstrap 5.3 and jQuery. It combin
 | ![Random cat card](docs/screenshots/cat.webp) | ![Bitcoin price card](docs/screenshots/bitcoin.webp) | ![Weather card](docs/screenshots/weather.webp) |
 
 - **Random cat:** loads a random image from The Cat API, shows its resolution and keeps a history of the last four images. The "Google-Bilder" button opens a Google image search for cats in a new window.
-- **Bitcoin price:** shows the current price in USD and CHF, the 24-hour change and a price chart with ranges from one hour to one year. The chart is green above the current price and red below it, and marks the high and low. Scrubbing the chart shows the price at that moment. On phones, a switch shows or hides the chart.
+- **Crypto price:** Bitcoin by default; the search button next to the name opens quick picks (ETH, SOL, XRP, DOGE, ADA) and a search across all coins on CoinGecko, and the choice is remembered. Shows the current price in USD and CHF, the 24-hour change and a price chart with ranges from one hour to one year. The chart is green where the price is above its level at the start of the time range and red where it is below (like a baseline chart), with a dashed line at the starting price; high, low and the scrub readout are measured from that start too. Scrubbing the chart shows the price at that moment. On phones, a switch shows or hides the chart.
 - **Weather:** current conditions from the MeteoSwiss ICON-CH2 model, for Zurich by default. The search button next to the city name switches to any Swiss town or postcode, with quick picks such as Bern, Basel and Geneva, and remembers the choice.
   - **Hourly chart:** temperature and rain for five days. The hour under its center pointer drives the header, the live sky and the detail tiles. You can swipe freely through all five days; the Live switch locks the chart to the current time instead, and swiping turns it off again.
   - **Live sky:** clear, clouds, fog, rain, thunder and snow, day and night, rendered on canvas. Rain and snow fall from the clouds themselves, low cloud settles into the Alps, and the mountains change with the scene and the temperature. The page background follows the sky subtly.
   - **Five-day forecast:** day icons are based on cloud cover and weather codes. Tapping a day jumps to noon of that day, or to the current hour while Live is on.
-  - **Detail tiles:** the arrow next to the forecast opens bento tiles for the hour under the pointer: wind with a compass, humidity and dew point, precipitation and its probability, feels-like temperature, UV index, pressure trend, visibility and the sun. The sun tile shows a realistic sun at its real height for that time, on a path with hour marks whose height follows the season, plus a sunrise-to-sunset timeline.
+  - **Detail tiles:** the arrow next to the forecast opens bento tiles for the hour under the pointer: wind with a compass, humidity and dew point, precipitation and its probability, feels-like temperature, UV index, pressure trend, visibility, air quality with pollen (European AQI, PM2.5, birch, alder, grass, mugwort and ragweed from Open-Meteo Air Quality) and the sun. The sun tile shows a realistic sun at its real height for that time, on a path with hour marks whose height follows the season, plus a sunrise-to-sunset timeline.
 
 ### EV charging stations and map
 
@@ -146,7 +146,8 @@ All sources are public and need no API key.
 | Data | Source |
 |---|---|
 | Cat images | [The Cat API](https://thecatapi.com/) |
-| Bitcoin price and history | [CoinGecko](https://www.coingecko.com/en/api) |
+| Crypto prices, history and coin search | [CoinGecko](https://www.coingecko.com/en/api) |
+| Air quality and pollen | [Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api) |
 | Weather forecast | [Open-Meteo](https://open-meteo.com/) (MeteoSwiss ICON-CH2) |
 | EV charging stations | [Swiss Federal Office of Energy via data.geo.admin.ch](https://data.geo.admin.ch/) |
 | Geocoding (places, postcodes) | [swisstopo SearchServer](https://api3.geo.admin.ch/) |

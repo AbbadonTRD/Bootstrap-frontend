@@ -9,7 +9,7 @@ const WINT_LAT = 47.4988;   // Winterthur (hardcoded)
 const WINT_LON = 8.7237;
 
 const CAT_API     = 'https://api.thecatapi.com/v1/images/search';
-const BTC_API     = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,chf';
+const COINGECKO   = 'https://api.coingecko.com/api/v3';
 const WEATHER_API = 'https://api.open-meteo.com/v1/forecast';
 const EV_API      = 'https://data.geo.admin.ch/ch.bfe.ladestellen-elektromobilitaet/data/ch.bfe.ladestellen-elektromobilitaet.json';
 const GEO_SEARCH  = 'https://api3.geo.admin.ch/rest/services/api/SearchServer';
@@ -130,7 +130,7 @@ const haptics = (() => {
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const canVibrate = typeof navigator.vibrate === 'function';
   // Elemente mit Haptik beim Antippen
-  const TAP = '.mw-day, .wallet-range, .wallet-toggle, .mw-live-toggle, .ml-item, .mw-city-chip, .mw-now-btn, .mw-details-open, .mw-details-back, .ps-choice, .tui-seg .tui-btn, .haptic-test-btn';
+  const TAP = '.coin-chip, .wallet-search-btn, .mw-day, .wallet-range, .wallet-toggle, .mw-live-toggle, .ml-item, .mw-city-chip, .mw-now-btn, .mw-details-open, .mw-details-back, .ps-choice, .tui-seg .tui-btn, .haptic-test-btn';
   let touch = false;
   let lastScrub = 0;
 
@@ -280,7 +280,7 @@ const haptics = (() => {
     // iPhone über den mitwandernden Schalter, Android über vibrate()
     // strong = Akzent (Hoch-/Tiefpunkt der Linie, Kreuzen des aktuellen Preises, Mitternacht)
     scrub(strong = false) {
-      if (drag) { drag.queued = Math.max(drag.queued, strong ? 2 : 1); release(drag, performance.now()); return; }
+      if (drag) { drag.queued = 1; release(drag, performance.now()); return; }   // iPhone: immer genau ein Tick
       if (!touch || !canVibrate) return;
       const now = performance.now();
       if (now - lastScrub < 24 && !strong) return;   // höchstens ~40 Ticks pro Sekunde
@@ -327,6 +327,15 @@ function hapticGrid(chart) {
   }
   return { k, cellOf, turns, step: k * interval };
 }
+// Touch-Geräte: Der Hover rastet auf genau die Punkte ein, die ticken (jeder k-te Punkt,
+// gleiches k wie im Haptik-Raster). So springt Markierung/Preis sichtbar in denselben
+// Schritten wie die Ticks – jeder Rastpunkt = genau ein Tick, bei jeder Zeitspanne.
+function scrubPoints(chart, pts) {
+  const px = chart.plotWidth / Math.max(1, pts.length - 1);
+  const k = HAPTIC_K.find((n) => n * px >= 14) || Math.ceil(14 / px);
+  return pts.filter((_, i) => i % k === 0);
+}
+
 function hapticScrub(point) {
   const chart = point.series.chart;
   if (chart.hapticGrid === undefined || chart.hapticW !== chart.plotWidth) { chart.hapticGrid = hapticGrid(chart); chart.hapticW = chart.plotWidth; }
@@ -368,8 +377,15 @@ document.addEventListener('load', (e) => {
   if (e.target && e.target.tagName === 'IMG') e.target.classList.remove('img-broken');
 }, true);
 
-const fmtUSD = new Intl.NumberFormat('de-CH', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const fmtCHF = new Intl.NumberFormat('de-CH', { style: 'currency', currency: 'CHF', maximumFractionDigits: 0 });
+// Preise: Nachkommastellen je nach Grösse – ganze Franken bei Bitcoin, mehr Stellen bei kleinen Coins
+// (sonst zeigt z.B. Dogecoin "$ 0"). Gleiche Schnittstelle wie Intl.NumberFormat: .format(v)
+const priceFormat = (currency) => {
+  const cache = {};
+  const fmt = (digits) => (cache[digits] ||= new Intl.NumberFormat('de-CH', { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }));
+  return { format: (v) => { const a = Math.abs(v); return fmt(a >= 1000 ? 0 : a >= 1 ? 2 : a >= 0.01 ? 4 : 8).format(v); } };
+};
+const fmtUSD = priceFormat('USD');
+const fmtCHF = priceFormat('CHF');
 
 // ── a) Zufälliges Katzenbild ─────────────────────────────────────────────────
 // ── Aufgabe f: Google-Bildersuche zum Lieblingstier ──────────────────────────
@@ -458,16 +474,23 @@ function showCatFromHistory(cat) {
   }, 150);
 }
 
-// ── b) Bitcoin-Preis in USD und CHF ──────────────────────────────────────────
+// ── b) Krypto-Preis in USD und CHF (Bitcoin oder eine andere Kryptowährung) ──
+// Gewählte Kryptowährung (gemerkt); Bitcoin ist der Standard
+let coin = { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', image: null };
+try { const c = JSON.parse(localStorage.getItem('crypto-coin') || 'null'); if (c && c.id) coin = c; } catch (e) { /* kein Speicher */ }
+
 function loadBitcoin() {
   const $btn = $('#btn-btc');
   setLoading($btn, true);
-
-  $.getJSON(BTC_API)
+  const id = coin.id;
+  $.getJSON(`${COINGECKO}/simple/price`, { ids: id, vs_currencies: 'usd,chf' })
     .done((data) => {
-      btcUsd = data.bitcoin.usd;
-      rollNumber($('#btc-usd'), data.bitcoin.usd, (v) => fmtUSD.format(v));
-      rollNumber($('#btc-chf'), data.bitcoin.chf, (v) => fmtCHF.format(v));
+      if (id !== coin.id) return;                          // inzwischen andere Währung gewählt
+      const p = data[id];
+      if (!p) { showToast(`Für ${coin.name} gibt es gerade keinen Preis.`); return; }
+      btcUsd = p.usd;
+      rollNumber($('#btc-usd'), p.usd, (v) => fmtUSD.format(v));
+      rollNumber($('#btc-chf'), p.chf, (v) => fmtCHF.format(v));
       const time = new Date().toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       $('#btc-time').text(`Stand ${time}`);
       // Kursverlauf nur laden, wenn er auf diesem Bildschirm sichtbar ist
@@ -477,8 +500,88 @@ function loadBitcoin() {
     .always(() => setLoading($btn, false));
 }
 
+// ── Kryptowährung wählen: Schnellwahl + Suche (CoinGecko /search, ohne Schlüssel) ──
+const COIN_QUICK = ['bitcoin', 'ethereum', 'solana', 'ripple', 'dogecoin', 'cardano'];
+const coinPick = { items: [], active: -1, timer: 0, seq: 0, quick: [] };
+
+// Kopfzeile, Symbol, Logo und Zeile unten an die gewählte Währung anpassen
+function applyCoin() {
+  $('#coin-title').text(coin.name);
+  $('#coin-symbol').text(coin.symbol);
+  $('#coin-row-name').text(coin.name);
+  $('#coin-row-sub').text(`1 ${coin.symbol} · USD & CHF`);
+  const icon = coin.id === 'bitcoin' || !coin.image
+    ? '<svg class="ic" aria-hidden="true"><use href="#i-bitcoin"/></svg>'
+    : `<img src="${encodeURI(coin.image)}" alt="" width="32" height="32" referrerpolicy="no-referrer">`;
+  $('#coin-icon, #coin-row-icon').html(icon).toggleClass('is-logo', coin.id !== 'bitcoin' && !!coin.image);
+}
+
+function setCoin(c) {
+  coin = { id: c.id, symbol: String(c.symbol || '').toUpperCase(), name: c.name, image: c.large || c.thumb || c.image || null };
+  try { localStorage.setItem('crypto-coin', JSON.stringify(coin)); } catch (e) { /* egal */ }
+  applyCoin();
+  closeCoinPicker();
+  btcSeries = null;
+  btcUsd = null;
+  $('#btc-usd').text('$ ––––'); $('#btc-chf').text('CHF ––––');
+  loadBitcoin();
+}
+
+function renderCoinList() {
+  const $l = $('#coin-list').empty();
+  coinPick.items.forEach((c, i) => {
+    $('<li role="option">').attr({ id: `coin-opt-${i}`, 'aria-selected': i === coinPick.active })
+      .toggleClass('is-active', i === coinPick.active)
+      .append(c.thumb ? $('<img alt="" width="20" height="20" referrerpolicy="no-referrer">').attr('src', c.thumb) : $('<span class="coin-dot">'),
+        $('<b>').text(c.name), $('<span class="coin-sym">').text(String(c.symbol).toUpperCase()),
+        c.market_cap_rank ? $('<span class="coin-rank">').text(`#${c.market_cap_rank}`) : '')
+      .appendTo($l);
+  });
+  $('#coin-input').attr('aria-expanded', String(coinPick.items.length > 0));
+}
+
+function searchCoins(q) {
+  const seq = ++coinPick.seq;
+  $('#coin-status').text('Suche …');
+  $.getJSON(`${COINGECKO}/search`, { query: q }).done((d) => {
+    if (seq !== coinPick.seq) return;
+    coinPick.items = (d.coins || []).slice(0, 8);
+    coinPick.active = coinPick.items.length ? 0 : -1;
+    renderCoinList();
+    $('#coin-status').text(coinPick.items.length ? '' : `Keine Kryptowährung für «${q}» gefunden.`);
+  }).fail(() => { if (seq === coinPick.seq) $('#coin-status').text('CoinGecko ist gerade nicht erreichbar (Rate-Limit?).'); });
+}
+
+function openCoinPicker() {
+  $('#coin-picker').prop('hidden', false);
+  $('#coin-search-btn').attr('aria-expanded', 'true');
+  $('#coin-input').val('').trigger('focus');
+  coinPick.items = []; renderCoinList(); $('#coin-status').text('');
+  // Schnellwahl einmal mit Logos laden (eine Anfrage für alle sechs)
+  if (!coinPick.quick.length) {
+    coinPick.quick = COIN_QUICK.map((id) => ({ id, symbol: id.slice(0, 3), name: id }));
+    $.getJSON(`${COINGECKO}/coins/markets`, { vs_currency: 'usd', ids: COIN_QUICK.join(',') }).done((list) => {
+      coinPick.quick = COIN_QUICK.map((id) => list.find((c) => c.id === id)).filter(Boolean);
+      renderCoinChips();
+    });
+  }
+  renderCoinChips();
+}
+function closeCoinPicker() {
+  $('#coin-picker').prop('hidden', true);
+  $('#coin-search-btn').attr('aria-expanded', 'false');
+}
+function renderCoinChips() {
+  const $c = $('#coin-chips').empty();
+  coinPick.quick.forEach((c, i) => {
+    $('<button type="button" class="coin-chip">').attr('aria-pressed', c.id === coin.id).data('i', i)
+      .append(c.image ? $('<img alt="" width="16" height="16" referrerpolicy="no-referrer">').attr('src', c.image) : '', document.createTextNode(String(c.symbol).toUpperCase()))
+      .appendTo($c);
+  });
+}
+
 // ── Bitcoin-Kursverlauf im Phantom-Stil ──────────────────────────────────────
-const BTC_CHART_API = 'https://api.coingecko.com/api/v3/coins/bitcoin/market_chart';
+const BTC_CHART_API = () => `${COINGECKO}/coins/${encodeURIComponent(coin.id)}/market_chart`;
 const BTC_UP = '#2ec08b';
 const BTC_DOWN = '#eb5757';
 const RANGE_LABEL = { '1h': 'letzte Stunde', 1: 'letzte 24 Std.', 7: 'letzte 7 Tage', 30: 'letzte 30 Tage', 365: 'letztes Jahr' };
@@ -491,10 +594,11 @@ const chartVisible = () => $('#btc-chart-wrap').is(':visible');
 
 function fetchBtcHistory(range) {
   const days = range === '1h' ? 1 : Number(range);
-  const hit = btcCache[days];
+  const key = `${coin.id}|${days}`;                        // pro Währung und Zeitspanne
+  const hit = btcCache[key];
   if (hit && Date.now() - hit.t < 60e3) return $.Deferred().resolve(hit.prices).promise();
-  return $.getJSON(BTC_CHART_API, { vs_currency: 'usd', days }).then((d) => {
-    btcCache[days] = { t: Date.now(), prices: d.prices };
+  return $.getJSON(BTC_CHART_API(), { vs_currency: 'usd', days }).then((d) => {
+    btcCache[key] = { t: Date.now(), prices: d.prices };
     return d.prices;
   });
 }
@@ -522,19 +626,23 @@ const fmtScrub = (t) => new Date(t).toLocaleString('de-CH', {
 });
 
 // Beim Scrubben: Preis zu diesem Zeitpunkt im Vergleich zum aktuellen Preis
-function showBtcVsNow(price, now, when) {
-  const diff = price - now;
+// Beim Abtasten: Veränderung seit Beginn der Zeitspanne bis zum gewählten Zeitpunkt
+function showBtcVsNow(price, start, when) {
+  const diff = price - start;
   const dir = diff >= 0 ? 'up' : 'down';
   const sign = diff >= 0 ? '+' : '−';
   $('#btc-change').removeClass('up down').addClass(dir).text(`${sign}${fmtUSD.format(Math.abs(diff))}`);
-  $('#btc-change-pct').removeClass('up down d-none').addClass(dir).text(`${sign}${Math.abs((diff / now) * 100).toFixed(2)} %`);
-  $('#btc-change-label').text(`${diff >= 0 ? 'über' : 'unter'} aktuell · ${when}`);
+  $('#btc-change-pct').removeClass('up down d-none').addClass(dir).text(`${sign}${Math.abs((diff / start) * 100).toFixed(2)} %`);
+  $('#btc-change-label').text(`seit Start · ${when}`);
 }
 
 function renderBtcChart(points) {
   btcSeries = points;
+  // Bezugspunkt für Farben, Linie und Prozente = Preis am Anfang der Zeitspanne (wie bei
+  // Robinhood, Apple Aktien oder TradingView). Grün = höher als zu Beginn, rot = tiefer.
   const now = points[points.length - 1][1];          // aktueller Preis = letzter Punkt
-  const pct = (v) => `${v >= now ? '+' : '−'}${Math.abs(((v - now) / now) * 100).toFixed(1)} %`;
+  const start = points[0][1];
+  const pct = (v) => `${v >= start ? '+' : '−'}${Math.abs(((v - start) / start) * 100).toFixed(1)} %`;
   $('#btc-chart').empty();
 
   // Die Karte wächst mit den Nachbarkarten → Chart bei Grössenänderung neu einpassen
@@ -555,7 +663,7 @@ function renderBtcChart(points) {
     `<span>Tief <b>${fmtUSD.format(lo)}</b> <em class="down">${pct(lo)}</em></span>`
   ).removeClass('d-none');
 
-  // Grün über, rot unter dem aktuellen Preis – Fläche verläuft wie vorher nach unten aus
+  // Grün über, rot unter dem Startpreis der Zeitspanne – Fläche verläuft wie vorher nach unten aus
   const grad = (c) => ({ linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
     stops: [[0, Highcharts.color(c).setOpacity(0.28).get()], [1, Highcharts.color(c).setOpacity(0).get()]] });
 
@@ -565,7 +673,15 @@ function renderBtcChart(points) {
     chart: {
       backgroundColor: 'transparent', margin: [22, 0, 4, 0],
       style: { fontFamily: cssVar('--font-sans') },
-      events: { load() { $(this.container).on('mouseleave', restoreBtcPrice); } },
+      events: { load() {
+        $(this.container).on('mouseleave', restoreBtcPrice);
+        // Touch: Hover nur auf den Rastpunkten (= Ticks), die volle Kurve bleibt sichtbar
+        if (isCoarse) {
+          this.series[1].setData(scrubPoints(this, points), false);
+          this.series[0].update({ enableMouseTracking: false }, false);
+          this.redraw(false);
+        }
+      } },
     },
     title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
     xAxis: {
@@ -578,9 +694,9 @@ function renderBtcChart(points) {
       startOnTick: false, endOnTick: false, minPadding: 0.04, maxPadding: 0.06,
       // Gestrichelte Linie = aktueller Preis (dezent beschriftet)
       plotLines: [{
-        value: now, color: ink(0.3), width: 1, dashStyle: 'Dash', zIndex: 1,
+        value: start, color: ink(0.3), width: 1, dashStyle: 'Dash', zIndex: 1,
         label: {
-          text: `Aktuell ${fmtUSD.format(now)}`, align: 'left', x: 8, y: -5,
+          text: `Start ${fmtUSD.format(start)}`, align: 'left', x: 8, y: -5,
           style: { color: ink(0.55), fontSize: '10px', fontWeight: '500' },
         },
       }],
@@ -596,7 +712,7 @@ function renderBtcChart(points) {
       type: 'area', data: points, lineWidth: 2, threshold: null,
       zoneAxis: 'y',
       zones: [
-        { value: now, color: BTC_DOWN, fillColor: grad(BTC_DOWN) },
+        { value: start, color: BTC_DOWN, fillColor: grad(BTC_DOWN) },
         { color: BTC_UP, fillColor: grad(BTC_UP) },
       ],
       marker: { enabled: false, states: { hover: { enabled: true, radius: 5, lineColor: isLightMode() ? '#ffffff' : '#1c1c1f', lineWidth: 2 } } },
@@ -604,7 +720,18 @@ function renderBtcChart(points) {
       point: { events: { mouseOver() {
         hapticScrub(this);
         $('#btc-usd').text(fmtUSD.format(this.y));
-        showBtcVsNow(this.y, now, fmtScrub(this.x));
+        showBtcVsNow(this.y, start, fmtScrub(this.x));
+      } } },
+    }, {
+      // Rastpunkte für Touch (unsichtbar, nur zum Abtasten) – gleiche Farben/Zonen wie die Kurve
+      type: 'line', name: 'scrub', data: [], lineWidth: 0, threshold: null, zoneAxis: 'y',
+      zones: [{ value: start, color: BTC_DOWN }, { color: BTC_UP }],
+      states: { hover: { lineWidthPlus: 0 }, inactive: { opacity: 1 } }, stickyTracking: true,
+      marker: { enabled: false, states: { hover: { enabled: true, radius: 5, lineColor: isLightMode() ? '#ffffff' : '#1c1c1f', lineWidth: 2 } } },
+      point: { events: { mouseOver() {
+        hapticScrub(this);
+        $('#btc-usd').text(fmtUSD.format(this.y));
+        showBtcVsNow(this.y, start, fmtScrub(this.x));
       } } },
     }],
   });
@@ -1361,7 +1488,7 @@ function setWeatherFocus(i, animate = false, fast = false) {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-//  Wetterdetails: Bento-Kacheln hinter dem kleinen Pfeil neben "Tag wählen".
+//  Wetterdetails: Bento-Kacheln hinter dem Knopf "Details" in der 5-Tage-Leiste.
 //  Zeigen die Stunde unter dem Zeit-Zeiger im Streifen oben (wischen = Details folgen).
 //  Temperatur + Niederschlag kommen aus dem MeteoSwiss-Verlauf (gleiche Zahlen wie
 //  im Streifen), der Rest (Wind, Feuchte, UV, Sonne, Druck, Sicht) aus einer
@@ -1394,7 +1521,33 @@ function loadWeatherDetails() {
     wxDetails.data = data;
     if (wxDetails.open) renderDetails(wxDetails.idx, true);
   }).always(() => { if (wxDetails.key === key) wxDetails.req = null; });
+  // Luftqualität + Pollen (eigener Dienst von Open-Meteo, CAMS-Modell; Pollen nur ~4 Tage, im Winter 0)
+  wxDetails.aq = null;
+  $.getJSON(AIR_API, {
+    latitude: weatherLoc.lat,
+    longitude: weatherLoc.lon,
+    hourly: `european_aqi,pm2_5,${POLLEN.map((p) => `${p.key}_pollen`).join(',')}`,
+    forecast_days: 5,
+    timezone: 'Europe/Zurich',
+  }).done((aq) => {
+    if (wxDetails.key !== key || !aq.hourly) return;
+    aq.at = new Map(aq.hourly.time.map((t, i) => [t, i]));
+    wxDetails.aq = aq;
+    if (wxDetails.open) renderDetails(wxDetails.idx, true);
+  });
 }
+
+const AIR_API = 'https://air-quality-api.open-meteo.com/v1/air-quality';
+// Pollen, die in der Schweiz eine Rolle spielen; Schwellen in Körnern pro m³ (grob nach MeteoSchweiz)
+const POLLEN = [
+  { key: 'birch', name: 'Birke', mid: 10, high: 70 },
+  { key: 'alder', name: 'Erle', mid: 10, high: 70 },
+  { key: 'grass', name: 'Gräser', mid: 20, high: 50 },
+  { key: 'mugwort', name: 'Beifuss', mid: 10, high: 50 },
+  { key: 'ragweed', name: 'Ambrosia', mid: 5, high: 20 },
+];
+// Europäischer Luftqualitätsindex: Stufen wie bei der EEA
+const AQI_LEVELS = [[20, 'Gut'], [40, 'Recht gut'], [60, 'Mässig'], [80, 'Schlecht'], [100, 'Sehr schlecht'], [Infinity, 'Extrem schlecht']];
 
 // Minuten seit 1970 für "YYYY-MM-DDTHH:MM" (Ortszeit als UTC gelesen – nur für Differenzen)
 const wxMin = (s) => Date.parse(`${s}Z`) / 6e4;
@@ -1465,6 +1618,29 @@ function renderDetails(i, force = false) {
   if (diff != null && diff <= -1.5) why = ws != null && ws >= 10 ? 'Der Wind lässt es kühler wirken.' : 'Fühlt sich kühler an.';
   if (diff != null && diff >= 1.5) why = rh != null && rh >= 65 ? 'Die feuchte Luft lässt es wärmer wirken.' : 'Die Sonne lässt es wärmer wirken.';
   $('#wd-feels-note').text(diff == null ? (loading ? 'Lädt …' : dash) : `Gemessen ${Math.round(temp)}°. ${why}`);
+
+  // Luft & Pollen zur gewählten Stunde
+  const AQ = wxDetails.aq;
+  const ai = AQ ? AQ.at.get(h.time[i]) : undefined;
+  const av = (k) => (ai != null && AQ.hourly[k] && AQ.hourly[k][ai] != null ? AQ.hourly[k][ai] : null);
+  const aqi = av('european_aqi'), pm = av('pm2_5');
+  $('#wd-aqi').text(aqi == null ? dash : Math.round(aqi));
+  $('#wd-aqi-label').text(aqi == null ? '' : AQI_LEVELS.find(([max]) => aqi < max)[1]);
+  $('#wd-aqi-dot').css('left', `${aqi == null ? 0 : Math.min(100, aqi)}%`);
+  $('#wd-aqi-note').text(!AQ ? 'Lädt …' : aqi == null ? 'Für diese Stunde keine Prognose.' : `Feinstaub PM2.5: ${pm == null ? dash : `${pm.toFixed(1)} µg/m³`}`);
+  const pol = POLLEN.map((p) => ({ ...p, v: av(`${p.key}_pollen`) }));
+  const $pol = $('#wd-pollen').empty();
+  if (!AQ) $pol.append($('<li class="mw-pollen-empty">').text('Lädt …'));
+  else if (pol.every((p) => p.v == null)) $pol.append($('<li class="mw-pollen-empty">').text('Für diese Stunde keine Pollen-Prognose.'));
+  else if (pol.every((p) => !p.v)) $pol.append($('<li class="mw-pollen-empty">').text('Keine Pollen in der Luft.'));
+  else pol.forEach((p) => {
+    const lvl = p.v == null ? -1 : p.v < 1 ? 0 : p.v < p.mid ? 1 : p.v < p.high ? 2 : 3;
+    $('<li>').append(
+      $('<span class="mw-pollen-name">').text(p.name),
+      $('<span class="mw-pollen-meter">').attr('data-level', lvl).append('<i></i><i></i><i></i>'),
+      $('<span class="mw-pollen-word">').text(['keine', 'schwach', 'mässig', 'stark'][lvl] || '–'),
+    ).appendTo($pol);
+  });
 
   // UV-Index
   const k = D ? D.daily.time.indexOf(day.key) : -1;
@@ -1695,9 +1871,17 @@ function setDetailsOpen(open, instant = false) {
     } else {
       to.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
     }
-    document.getElementById(open ? 'weather-details-close' : 'weather-details-open').focus({ preventScroll: true });
+    // Fokus nur bei Tastaturbedienung weitergeben – sonst zeigt v. a. Safari nach dem Tippen
+    // einen dicken Fokusring um den Knopf. Mit Finger/Maus den alten Fokus einfach lösen.
+    if (lastInputKeyboard) document.getElementById(open ? 'weather-details-close' : 'weather-details-open').focus({ preventScroll: true });
+    else if (document.activeElement && det.parentNode.contains(document.activeElement)) document.activeElement.blur();
   };
 }
+
+// Letzte Eingabe per Tastatur? (für Fokus-Weitergabe ohne Fokusring nach Tippen)
+let lastInputKeyboard = false;
+document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') lastInputKeyboard = true; }, true);
+document.addEventListener('pointerdown', () => { lastInputKeyboard = false; }, true);
 
 // Beim Öffnen der Seite: nur den aktuellen Himmel holen (kein Laden der Wetterdaten)
 function loadSkyNow() {
@@ -2133,7 +2317,18 @@ function renderWeekChart() {
 
   Highcharts.chart('weather-week', {
     // Keine Ränder: die Tage liegen genau unter den Spalten darüber
-    chart: { backgroundColor: 'transparent', margin: [10, 0, 2, 0], style: { fontFamily: cssVar('--font-sans') } },
+    chart: {
+      backgroundColor: 'transparent', margin: [10, 0, 2, 0], style: { fontFamily: cssVar('--font-sans') },
+      events: { load() {
+        if (!isCoarse) return;
+        const temp = this.series[1], rain = this.series[0];
+        const pts = temp.points.map((p, i) => ({ x: p.x, y: p.y, custom: { rain: rain.points[i] ? rain.points[i].y : 0 } }));
+        this.series[2].setData(scrubPoints(this, pts), false);
+        temp.update({ enableMouseTracking: false }, false);
+        rain.update({ enableMouseTracking: false }, false);
+        this.redraw(false);
+      } },
+    },
     title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
     xAxis: {
       type: 'datetime', min: dayStart, max: dayEnd, lineWidth: 0, tickLength: 0, labels: { enabled: false }, gridLineWidth: 0,
@@ -2150,6 +2345,9 @@ function renderWeekChart() {
     series: [
       { name: 'Niederschlag', unit: 'mm', type: 'column', yAxis: 1, data: pts('precipitation'), color: 'rgba(140,180,255,.45)', borderWidth: 0, pointPadding: 0, groupPadding: 0 },
       { name: 'Temperatur', unit: '°C', type: 'areaspline', data: pts('temperature_2m'), color: WX_TEMP, lineWidth: 2, fillColor: wxFill(0.18, 0), threshold: null },
+      // Rastpunkte für Touch (siehe scrubPoints)
+      { name: 'scrub', isScrub: true, type: 'line', data: [], lineWidth: 0, color: WX_TEMP, stickyTracking: true,
+        states: { hover: { lineWidthPlus: 0 }, inactive: { opacity: 1 } }, marker: { enabled: false, states: { hover: { enabled: true, radius: 4 } } } },
     ],
   });
 }
@@ -2160,7 +2358,12 @@ function weatherTooltip() {
     shared: true, useHTML: true, outside: true,
     backgroundColor: 'transparent', borderWidth: 0, shadow: false, padding: 0,
     formatter() {
-      const rows = this.points.filter((p) => p.series.options.unit).map((p) => `
+      const sp = this.points.find((p) => p.series.options.isScrub);
+      const list = sp
+        ? [{ series: { name: 'Niederschlag', options: { unit: 'mm' } }, color: WX_RAIN, y: sp.point.custom.rain || 0 },
+          { series: { name: 'Temperatur', options: { unit: '°C' } }, color: WX_TEMP, y: sp.y }]
+        : this.points;
+      const rows = list.filter((p) => p.series.options.unit).map((p) => `
         <div class="ui-chart-tooltip-row">
           <i class="ui-chart-dot" style="background:${p.color}"></i>
           <span class="name">${p.series.name}</span>
@@ -3040,6 +3243,25 @@ $(function () {
   initApplyForm();
   $('#cat-history').on('click', '.cat-thumb:not(.is-empty)', function () { showCatFromHistory($(this).data('cat')); });
   $('#btn-btc').on('click', loadBitcoin);
+  // Kryptowährung wählen
+  applyCoin();
+  $('#coin-search-btn').on('click', () => ($('#coin-picker').prop('hidden') ? openCoinPicker() : closeCoinPicker()));
+  $('#coin-close').on('click', closeCoinPicker);
+  $('#coin-chips').on('click', '.coin-chip', function () { setCoin(coinPick.quick[$(this).data('i')]); });
+  $('#coin-list').on('mousedown', 'li', (e) => e.preventDefault()).on('click', 'li', function () { setCoin(coinPick.items[$(this).index()]); });
+  $('#coin-input').on('input', function () {
+    clearTimeout(coinPick.timer);
+    const q = this.value.trim();
+    if (q.length < 2) { coinPick.items = []; renderCoinList(); $('#coin-status').text(''); return; }
+    coinPick.timer = setTimeout(() => searchCoins(q), 350);   // Rate-Limit schonen
+  }).on('keydown', (e) => {
+    const n = coinPick.items.length;
+    if (e.key === 'ArrowDown' && n) { e.preventDefault(); coinPick.active = (coinPick.active + 1) % n; renderCoinList(); }
+    else if (e.key === 'ArrowUp' && n) { e.preventDefault(); coinPick.active = (coinPick.active - 1 + n) % n; renderCoinList(); }
+    else if (e.key === 'Enter' && n && coinPick.active >= 0) { e.preventDefault(); setCoin(coinPick.items[coinPick.active]); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCoinPicker(); $('#coin-search-btn').trigger('focus'); }
+  });
+  $(document).on('click', (e) => { if (!$(e.target).closest('#coin-picker, #coin-search-btn').length) closeCoinPicker(); });
   $('.wallet-range').on('click', function () { haptics.tick(); loadBtcChart(String($(this).data('range'))); });
   // Handy: Schalter blendet den Kursverlauf ein/aus (Wahl wird gemerkt)
   const setBtcChartOpen = (open, save = true) => {
@@ -3086,7 +3308,7 @@ $(function () {
   window.setSkyLiveFn = setSkyLive;
   $('#sky-live-toggle').on('click', () => setSkyLive(!skyLive));
   $('#weather-now').on('click', () => { const d = weatherDays.find((x) => x.isToday); if (d) selectWeatherDay(d.key); });
-  // Wetterdetails: Pfeil neben "Tag wählen" öffnet, "‹ 5 Tage" bzw. Esc schliesst
+  // Wetterdetails: Knopf "Details" öffnet, "‹ 5 Tage" bzw. Esc schliesst
   $('#weather-details-open').on('click', () => setDetailsOpen(true));
   $('#weather-details-close').on('click', () => setDetailsOpen(false));
   $('#weather-details').on('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); setDetailsOpen(false); } });
@@ -4136,7 +4358,8 @@ function goToCard(id) {
 // Feste Befehle (Gruppe, Icon, Text, Suchbegriffe, Aktion)
 const CMDK_STATIC = [
   { group: 'Springen zu', icon: 'image', label: 'Katzenbild', keys: 'katze cat bild', run: () => goToCard('card-cat') },
-  { group: 'Springen zu', icon: 'bitcoin', label: 'Bitcoin-Preis', keys: 'btc krypto preis kurs', run: () => goToCard('card-btc') },
+  { group: 'Springen zu', icon: 'bitcoin', label: 'Krypto-Preis', keys: 'btc bitcoin krypto preis kurs eth', run: () => goToCard('card-btc') },
+  { group: 'Aktionen', icon: 'search', label: 'Kryptowährung wählen', keys: 'krypto coin ethereum solana suchen', run: () => { goToCard('card-btc'); setTimeout(openCoinPicker, 400); } },
   { group: 'Springen zu', icon: 'suncloud', label: 'Wetter', keys: 'wetter zürich prognose regen', run: () => goToCard('card-weather') },
   { group: 'Springen zu', icon: 'ev', label: 'Ladestationen', keys: 'laden strom tankstelle ev auto', run: () => goToCard('card-ev') },
   { group: 'Springen zu', icon: 'map', label: 'Karte', keys: 'karte map ort', run: () => goToCard('card-map') },
@@ -4144,7 +4367,7 @@ const CMDK_STATIC = [
   { group: 'Springen zu', icon: 'mail', label: 'Bewerbung Praktikum', keys: 'bewerbung praktikum formular job', run: () => goToCard('card-apply') },
   { group: 'Aktionen', icon: 'reload', label: 'Neues Katzenbild laden', keys: 'katze cat', run: () => { goToCard('card-cat'); loadCat(); } },
   { group: 'Aktionen', icon: 'search', label: 'Katzenbilder bei Google suchen', keys: 'katze google bilder suche', run: openAnimalImageSearch },
-  { group: 'Aktionen', icon: 'reload', label: 'Bitcoin-Preis abrufen', keys: 'btc preis', run: () => { goToCard('card-btc'); loadBitcoin(); } },
+  { group: 'Aktionen', icon: 'reload', label: 'Krypto-Preis abrufen', keys: 'btc bitcoin krypto preis', run: () => { goToCard('card-btc'); loadBitcoin(); } },
   { group: 'Aktionen', icon: 'reload', label: 'Wetter laden', keys: 'wetter', run: () => { goToCard('card-weather'); loadWeather(); } },
   { group: 'Aktionen', icon: 'reload', label: 'Ladestationen laden (Winterthur)', keys: 'laden strom winterthur', run: () => { goToCard('card-ev'); loadStations(); } },
   { group: 'Aktionen', icon: 'reload', label: 'Abfahrtstafel öffnen (Zürich HB)', keys: 'öv sbb zug abfahrt ankunft tafel', run: () => openSbbTui('Zürich HB') },

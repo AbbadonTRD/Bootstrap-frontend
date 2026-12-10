@@ -2397,10 +2397,31 @@ function initApplyForm() {
       $('#apply-status').text('Bitte prüfe die markierten Felder.').attr('data-state', 'error');
       return;
     }
-    // Daten sind gültig und als FormData bereit – Übermittlung an den Endpoint folgt
+    // Daten sind gültig → klassisch per POST (multipart, mit PDF) an den Endpoint im action-Attribut.
+    // Die Antwort des Servers lädt im Panel unter dem Formular (target = iframe), die Seite bleibt.
     const data = new FormData(form);
     const name = `${data.get('vorname')} ${data.get('name')}`;
-    $('#apply-status').text(`Danke, ${name}! Deine Bewerbung ist vollständig. (Senden an den Server folgt.)`).attr('data-state', 'ok');
+    const endpoint = form.getAttribute('action');
+    if (!endpoint || endpoint === '#') {
+      $('#apply-status').text(`Danke, ${name}! Deine Bewerbung ist vollständig. (Noch kein Endpoint eingetragen.)`).attr('data-state', 'ok');
+      return;
+    }
+    $('#apply-status').text('Wird gesendet …').removeAttr('data-state');
+    $('#apply-response-meta').text(`POST ${endpoint.replace(/^https?:\/\//, '')}`);
+    form.submit();                                         // natives Senden (kein erneutes submit-Event)
+    sent = true;
+  });
+  // Antwort ist da: Panel unter dem Formular aufklappen (Inhalt ist fremd → nur anzeigen, nicht auslesen)
+  let sent = false;
+  const frame = document.getElementById('apply-response-frame');
+  frame.addEventListener('load', () => {
+    if (!sent) return;                                     // leeres iframe beim Laden der Seite
+    sent = false;
+    const panel = document.getElementById('apply-response');
+    const wasHidden = panel.hidden;
+    if (wasHidden) reveal(panel);
+    $('#apply-status').text('Gesendet ✓ – die Antwort des Servers siehst du unten.').attr('data-state', 'ok');
+    panel.scrollIntoView({ behavior: smooth(), block: 'nearest' });
   });
   form.addEventListener('reset', () => {
     form.classList.remove('was-validated');
@@ -2413,6 +2434,7 @@ function initApplyForm() {
       $(el).find('.apply-next-btn').attr('aria-expanded', 'false');
     });
     actions.hidden = true;
+    document.getElementById('apply-response').hidden = true;
     open = 1;
     setProgress();
     steps[0].scrollIntoView({ behavior: smooth(), block: 'start' });

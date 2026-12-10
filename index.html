@@ -27,7 +27,7 @@
   />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-11-26n" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-10d" />
 </head>
 <body>
   <!-- Icons: Streamline Core Solid (CC BY 4.0, streamlinehq.com) als SVG-Sprite -->
@@ -559,7 +559,8 @@
             <div id="apply-progress" class="apply-progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Schritt 1 von 5"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="ui-card-content">
-            <form id="apply-form" class="apply-form needs-validation" action="#" method="post" enctype="multipart/form-data" novalidate>
+            <!-- Endpoint: webhook.site (Backend-Service zum Testen). Antwort des Servers erscheint im Panel unter dem Formular -->
+            <form id="apply-form" class="apply-form needs-validation" action="https://webhook.site/411753f8-bfce-491f-9450-3e8aada9743e" method="post" enctype="multipart/form-data" target="apply-response-frame" novalidate>
 
               <!-- Persönliche Angaben -->
               <fieldset class="apply-section" id="apply-step-1" data-step="1">
@@ -751,6 +752,14 @@
                 <button type="submit" class="ui-btn ui-btn-default liquid-glass lg-btn apply-submit" data-scale="26" data-bevel="10" data-aberration="2"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Bewerbung senden</button>
               </div>
             </form>
+            <!-- Antwort des Servers (HTTP-Response nach dem POST). sandbox ohne allow-scripts: Skripte darin laufen nie (never trust user input) -->
+            <div id="apply-response" class="apply-response" hidden>
+              <div class="apply-response-head">
+                <span class="apply-response-title">Antwort des Servers</span>
+                <span id="apply-response-meta" class="apply-response-meta"></span>
+              </div>
+              <iframe name="apply-response-frame" id="apply-response-frame" class="apply-response-frame" title="Antwort des Servers" sandbox="allow-same-origin"></iframe>
+            </div>
           </div>
         </section>
       </div>

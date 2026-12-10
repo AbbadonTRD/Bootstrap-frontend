@@ -97,7 +97,7 @@ The form opens step by step so it never shows everything at once: only the first
 
 Every field is also checked for plausibility: names and towns without digits, email addresses with a real domain ending, portfolio links as full web addresses, and a cover letter of real sentences (at least 150 characters and 25 words). Fields and buttons use the site's liquid glass look.
 
-Fields are checked with HTML5 validation and Bootstrap's validation classes; only errors are highlighted, with short German messages. The send button carries a mail icon. The form is prepared for sending to an endpoint (`multipart/form-data`); until that exists, it confirms locally.
+Fields are checked with HTML5 validation and Bootstrap's validation classes; only errors are highlighted, with short German messages. The send button carries a mail icon. **Sending:** the form posts (`POST`, `multipart/form-data`, including the PDF) to a [webhook.site](https://webhook.site/) endpoint set in its `action` attribute. The server's response loads in a panel below the form, so you can see how different response types are displayed: plain text, an HTML page, JSON or an SVG image, each with the matching `Content-Type`. The panel is a sandboxed `iframe` without script permission, so scripts in a returned page never run (*never trust user input*). The webhook.site URL is public to anyone who knows it, so it is only meant for testing.
 
 ### Command palette and mobile layout
 
@@ -121,6 +121,7 @@ The theme follows the system or the toggle in the header. In light mode the hero
 | f | Button that opens a Google image search for your favourite animal in a new window | "Google-Bilder" button in the cat card (`window.open`, query "Katzen", image search) |
 | Advanced | Clicking a charging station centers the map | Done, with marker and popup |
 | Form 1 | Internship application form with Bootstrap form elements, headings and labels | "Bewerbung für ein Praktikum" card: five sections (personal details, address, contact, application, privacy), PDF upload, consent checkbox and a send button with mail icon |
+| Form 2 | Connect the form to a webhook service and try different HTTP responses | Posts to webhook.site (with the PDF); the response (text, HTML, JSON, SVG) is shown in a sandboxed panel below the form |
 | Extras | Beyond the assignment | Public transport board, map layers and 3D view, command palette, scroll animations |
 
 ## Tech stack

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bootstrap Frontend</title>
 
   <!-- Gespeichertes Theme sofort setzen (verhindert Aufblitzen) -->
@@ -13,21 +13,20 @@
   </script>
 
   <!-- Schrift -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Hauptschrift: Ubuntu (Google Fonts) -->
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Bootstrap 5.3 CSS (Grid & Utilities) -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous"
-  />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
-  <link rel="stylesheet" href="styles.css?v=2026-12-10h" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-10i">
 </head>
 <body>
   <!-- Icons: Streamline Core Solid (CC BY 4.0, streamlinehq.com) als SVG-Sprite -->
@@ -149,7 +148,7 @@
             <!-- Bild füllt die ganze Kartenhöhe -->
             <div id="cat-frame" class="cat-frame d-none">
               <div class="ui-skeleton"></div>
-              <img id="cat-image" src="" alt="Zufälliges Katzenbild" />
+              <img id="cat-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zufälliges Katzenbild">
               <span id="cat-meta" class="cat-meta d-none"></span>
             </div>
             <!-- Verlauf: die letzten Katzen, antippen zeigt sie wieder -->
@@ -177,14 +176,14 @@
         <!-- Bitcoin im Stil der Phantom Wallet -->
         <section id="card-btc" class="ui-card wallet">
           <div class="wallet-top">
-            <span class="wallet-account">
+            <div class="wallet-account">
               <span class="wallet-coin" id="coin-icon"><svg class="ic" aria-hidden="true"><use href="#i-bitcoin"/></svg></span>
-              <span id="coin-title" class="wallet-title">Bitcoin</span>
+              <h2 id="coin-title" class="wallet-title">Bitcoin</h2>
               <!-- Andere Kryptowährung suchen (CoinGecko) -->
               <button id="coin-search-btn" class="wallet-search-btn" type="button" aria-label="Kryptowährung wählen" aria-expanded="false" aria-controls="coin-picker">
                 <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
               </button>
-            </span>
+            </div>
             <span class="wallet-top-end">
               <!-- Handy: kleiner Schalter für den Kursverlauf (ab 768 px ist er immer sichtbar) -->
               <button id="btc-chart-toggle" class="wallet-toggle" type="button" role="switch" aria-checked="false" aria-controls="btc-chart-wrap" title="Kursverlauf">
@@ -201,7 +200,7 @@
             <div class="coin-field">
               <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
               <input id="coin-input" type="text" autocomplete="off" spellcheck="false" placeholder="Name oder Kürzel, z.B. Ethereum"
-                     role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="coin-list" aria-label="Kryptowährung suchen" />
+                     role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="coin-list" aria-label="Kryptowährung suchen">
               <button id="coin-close" class="coin-close" type="button" aria-label="Schliessen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
             </div>
             <div id="coin-chips" class="coin-chips" role="group" aria-label="Beliebte Kryptowährungen"></div>
@@ -223,7 +222,7 @@
           </div>
 
           <!-- Kursverlauf wie in der Phantom-App (nur bei genug Platz sichtbar) -->
-          <div id="btc-chart-wrap" class="wallet-chart" aria-label="Kursverlauf">
+          <div id="btc-chart-wrap" class="wallet-chart" role="figure" aria-label="Kursverlauf">
             <div class="wallet-change" aria-live="polite">
               <span id="btc-change" class="wallet-delta">Kursverlauf</span>
               <span id="btc-change-pct" class="wallet-delta-pill d-none"></span>
@@ -286,7 +285,7 @@
                 <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
                 <label class="sr-only" for="weather-city-input">Ort oder PLZ</label>
                 <input id="weather-city-input" type="text" placeholder="Ort oder PLZ, z.B. Bern" autocomplete="off" spellcheck="false"
-                       role="combobox" aria-expanded="false" aria-controls="weather-city-list" aria-autocomplete="list" />
+                       role="combobox" aria-expanded="false" aria-controls="weather-city-list" aria-autocomplete="list">
                 <button id="weather-city-close" class="mw-city-close" type="button" aria-label="Schliessen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
               </div>
               <div id="weather-city-popular">
@@ -317,7 +316,7 @@
             </div>
             <!-- Seitlich wischen/ziehen: Stundenverlauf über alle 5 Tage -->
             <div class="mw-scroll-frame">
-              <div id="weather-scroll" class="mw-scroll" tabindex="0" aria-label="Stundenverlauf – seitlich wischen oder mit den Pfeiltasten verschieben; die Mitte bestimmt Himmel und Anzeige">
+              <div id="weather-scroll" class="mw-scroll" tabindex="0" role="region" aria-label="Stundenverlauf – seitlich wischen oder mit den Pfeiltasten verschieben; die Mitte bestimmt Himmel und Anzeige">
                 <div id="weather-hourly" class="mw-hourly-chart" role="img" aria-label="Temperatur und Niederschlag pro Stunde"></div>
               </div>
               <!-- Zeit-Zeiger: die Stunde unter dieser Linie bestimmt Himmel und Kopfzeile -->
@@ -344,7 +343,7 @@
               <p id="wd-title" class="mw-details-title">Details</p>
             </div>
             <div class="mw-bento">
-              <section class="mw-tile mw-tile-wide mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              <div class="mw-tile mw-tile-wide mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Wind</p>
                 <div class="mw-wind">
                   <div class="mw-wind-info">
@@ -368,33 +367,33 @@
                     <text id="wd-wind-c" x="50" y="51" class="mw-compass-v">–</text><text x="50" y="61.5" class="mw-compass-u">km/h</text>
                   </svg>
                 </div>
-              </section>
-              <section class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>Luftfeuchtigkeit</p>
                 <p id="wd-hum" class="mw-tile-big">–</p>
                 <div class="mw-meter mw-meter-hum" aria-hidden="true"><span id="wd-hum-bar"></span></div>
                 <p id="wd-dew" class="mw-tile-sub">–</p>
-              </section>
-              <section class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>Niederschlag</p>
                 <p id="wd-prec" class="mw-tile-big">–</p>
                 <div class="mw-meter mw-meter-rain" aria-hidden="true"><span id="wd-prob-bar"></span></div>
                 <p id="wd-prob" class="mw-tile-sub">–</p>
                 <p id="wd-prec-day" class="mw-tile-sub">–</p>
-              </section>
-              <section class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg>Gefühlt</p>
                 <p id="wd-feels" class="mw-tile-big">–</p>
                 <p id="wd-feels-note" class="mw-tile-sub">–</p>
-              </section>
-              <section class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>UV-Index</p>
                 <p class="mw-tile-big"><span id="wd-uv">–</span> <small id="wd-uv-label"></small></p>
                 <div class="mw-uv-bar" aria-hidden="true"><span id="wd-uv-dot"></span></div>
                 <p id="wd-uv-note" class="mw-tile-sub">–</p>
-              </section>
+              </div>
               <!-- Luftqualität (europäischer Index) + Pollen (Open-Meteo Air Quality, CAMS-Modell) -->
-              <section class="mw-tile mw-tile-wide mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              <div class="mw-tile mw-tile-wide mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Luft &amp; Pollen</p>
                 <div class="mw-air">
                   <div class="mw-air-index">
@@ -404,8 +403,8 @@
                   </div>
                   <ul id="wd-pollen" class="mw-pollen" aria-label="Pollen"></ul>
                 </div>
-              </section>
-              <section class="mw-tile mw-tile-wide mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-tile-wide mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg>Sonne</p>
                 <p id="wd-sun-state" class="mw-sun-state">–</p>
                 <!-- Himmel mit Horizont: die Sonne steht dort, wo sie zur gewählten Zeit ist -->
@@ -425,19 +424,19 @@
                   <span class="mw-sun-tick is-set"><small>Untergang</small><b id="wd-set">–</b></span>
                 </div>
                 <p id="wd-daylen" class="mw-tile-sub">–</p>
-              </section>
-              <section class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg>Luftdruck</p>
                 <p id="wd-press" class="mw-tile-big">–</p>
                 <div class="mw-scale" aria-hidden="true"><span id="wd-press-dot"></span></div>
                 <p id="wd-press-trend" class="mw-tile-sub">–</p>
-              </section>
-              <section class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
+              </div>
+              <div class="mw-tile mw-glass liquid-glass" data-scale="40" data-bevel="12">
                 <p class="mw-tile-cap"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Sichtweite</p>
                 <p id="wd-vis" class="mw-tile-big">–</p>
                 <div class="mw-meter" aria-hidden="true"><span id="wd-vis-bar"></span></div>
                 <p id="wd-vis-note" class="mw-tile-sub">–</p>
-              </section>
+              </div>
             </div>
           </div>
           </div>
@@ -478,7 +477,7 @@
             <div class="ui-field">
               <label class="ui-label" for="ev-plz">Postleitzahl</label>
               <div class="ui-input-row">
-                <input id="ev-plz" class="ui-input" type="text" inputmode="numeric" maxlength="4" placeholder="z.B. 8400" autocomplete="postal-code" />
+                <input id="ev-plz" class="ui-input" type="text" inputmode="numeric" maxlength="4" placeholder="z.B. 8400" autocomplete="postal-code">
                 <button id="btn-ev-plz" class="ui-btn ui-btn-outline liquid-glass lg-btn" data-scale="26" data-bevel="10" data-aberration="2" type="button"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Suchen</button>
               </div>
             </div>
@@ -505,7 +504,7 @@
         <section id="card-map" class="content-card">
           <div id="map-container" class="content-card-map"></div>
           <!-- 3D-Ansicht (MapLibre GL, wird erst bei Bedarf geladen) -->
-          <div id="map-3d" class="content-card-map map-3d" aria-label="3D-Karte"></div>
+          <div id="map-3d" class="content-card-map map-3d" role="region" aria-label="3D-Karte"></div>
           <div class="content-card-shade" aria-hidden="true"></div>
 
           <!-- Ebenen-Auswahl wie bei Google Maps -->
@@ -543,7 +542,7 @@
             <p id="map-desc" class="content-card-desc">47.3769° N · 8.5417° E · Ziehen, zoomen oder nach einem Ort suchen.</p>
             <div class="content-card-search">
               <label class="sr-only" for="map-place">Ort</label>
-              <input id="map-place" class="content-input liquid-glass lg-btn" data-scale="40" type="text" placeholder="Ort suchen, z.B. Luzern" />
+              <input id="map-place" class="content-input liquid-glass lg-btn" data-scale="40" type="text" placeholder="Ort suchen, z.B. Luzern">
               <button id="btn-map-place" class="content-btn liquid-glass lg-btn" data-scale="26" data-bevel="10" data-aberration="2" type="button"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Suchen</button>
               <button id="btn-map" class="content-btn content-btn-primary liquid-glass lg-btn" data-scale="26" data-bevel="10" data-aberration="2" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Karte anzeigen (Zürich)</button>
             </div>
@@ -556,7 +555,7 @@
         <!-- Live-Abfahrten: Schritt 1 = PowerShell-Fenster (uiverse.io / mihocsaszilard, MIT) -->
         <section id="card-sbb" class="ps-window" aria-labelledby="sbb-entry-title">
           <div class="ps-titlebar">
-            <span class="ps-title"><span class="tui-ps-icon" aria-hidden="true">&gt;_</span><h2 id="sbb-entry-title">sbb · Abfahrten &amp; Ankünfte</h2></span>
+            <div class="ps-title"><span class="tui-ps-icon" aria-hidden="true">&gt;_</span><h2 id="sbb-entry-title">sbb · Abfahrten &amp; Ankünfte</h2></div>
             <span class="ps-controls" aria-hidden="true"><span>–</span><span>□</span><span>×</span></span>
           </div>
           <div class="ps-body">
@@ -569,7 +568,7 @@
             <label class="ps-prompt" for="sbb-query">
               <span class="ps-dim">PS C:\sbb&gt;</span> <span class="ps-cmd">sbb</span>
               <span class="ps-caret" aria-hidden="true"></span>
-              <input id="sbb-query" class="ps-input" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="Zürich HB" aria-label="Haltestelle – Enter öffnet die Abfahrtstafel" />
+              <input id="sbb-query" class="ps-input" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="Zürich HB" aria-label="Haltestelle – Enter öffnet die Abfahrtstafel">
             </label>
             <!-- Schnellwahl wie eine PowerShell-Auswahl: antippen oder Kürzel eintippen -->
             <p class="ps-choices" role="group" aria-label="Bahnhof direkt öffnen"><button type="button" class="ps-choice" data-station="Zürich HB" data-key="Z">[<b>Z</b>] Zürich HB</button><button type="button" class="ps-choice" data-station="Bern" data-key="B">[<b>B</b>] Bern</button><button type="button" class="ps-choice" data-station="Basel SBB" data-key="S">[<b>S</b>] Basel SBB</button><button type="button" class="ps-choice" data-station="Winterthur" data-key="W">[<b>W</b>] Winterthur</button><button type="button" class="ps-choice" data-station="Luzern" data-key="L">[<b>L</b>] Luzern</button><span class="ps-dim">(Standard ist "Z")</span></p>
@@ -601,13 +600,13 @@
                   <div class="row g-3">
                     <div class="col-sm-6">
                       <label class="form-label" for="apply-firstname">Vorname</label>
-                      <input type="text" class="form-control" id="apply-firstname" name="vorname" autocomplete="given-name" required minlength="2" maxlength="60" pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '\-\.]+[A-Za-zÀ-ÖØ-öø-ÿ]+)*\.?" placeholder="Lena" aria-describedby="apply-firstname-help" />
+                      <input type="text" class="form-control" id="apply-firstname" name="vorname" autocomplete="given-name" required minlength="2" maxlength="60" pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '\-\.]+[A-Za-zÀ-ÖØ-öø-ÿ]+)*\.?" placeholder="Lena" aria-describedby="apply-firstname-help">
                       <div id="apply-firstname-help" class="form-text">Wie im Ausweis</div>
                       <div class="invalid-feedback">Bitte gib deinen Vornamen ein (nur Buchstaben).</div>
                     </div>
                     <div class="col-sm-6">
                       <label class="form-label" for="apply-lastname">Name</label>
-                      <input type="text" class="form-control" id="apply-lastname" name="name" autocomplete="family-name" required minlength="2" maxlength="60" pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '\-\.]+[A-Za-zÀ-ÖØ-öø-ÿ]+)*" placeholder="Muster" aria-describedby="apply-lastname-help" />
+                      <input type="text" class="form-control" id="apply-lastname" name="name" autocomplete="family-name" required minlength="2" maxlength="60" pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '\-\.]+[A-Za-zÀ-ÖØ-öø-ÿ]+)*" placeholder="Muster" aria-describedby="apply-lastname-help">
                       <div id="apply-lastname-help" class="form-text">Wie im Ausweis</div>
                       <div class="invalid-feedback">Bitte gib deinen Namen ein (nur Buchstaben).</div>
                     </div>
@@ -625,7 +624,7 @@
                     </div>
                     <div class="col-sm-6">
                       <label class="form-label" for="apply-birthdate">Geburtsdatum</label>
-                      <input type="date" class="form-control" id="apply-birthdate" name="geburtsdatum" autocomplete="bday" required min="1950-01-01" aria-describedby="apply-birthdate-help" />
+                      <input type="date" class="form-control" id="apply-birthdate" name="geburtsdatum" autocomplete="bday" required min="1950-01-01" aria-describedby="apply-birthdate-help">
                       <div id="apply-birthdate-help" class="form-text">Mindestens 14 Jahre alt</div>
                       <div class="invalid-feedback">Bitte wähle ein gültiges Geburtsdatum.</div>
                     </div>
@@ -646,7 +645,7 @@
                       <label class="form-label" for="apply-street">Strasse</label>
                       <div class="apply-addr">
                         <input type="text" class="form-control" id="apply-street" name="strasse" autocomplete="off" required maxlength="80" placeholder="Adresse suchen, z.B. Bahnhofstrasse 12 Winterthur"
-                               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="apply-addr-list" aria-describedby="apply-street-help" />
+                               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="apply-addr-list" aria-describedby="apply-street-help">
                         <ul id="apply-addr-list" class="apply-addr-list" role="listbox" aria-label="Adressvorschläge" hidden></ul>
                         <div class="invalid-feedback" id="apply-street-error">Bitte gib deine Strasse ein.</div>
                       </div>
@@ -654,19 +653,19 @@
                     </div>
                     <div class="col-4 col-sm-3">
                       <label class="form-label" for="apply-streetno">Nr.</label>
-                      <input type="text" class="form-control" id="apply-streetno" name="hausnummer" required maxlength="8" pattern="[0-9]{1,4}(\.[0-9]{1,2})?[a-zA-Z]?" placeholder="12a" />
+                      <input type="text" class="form-control" id="apply-streetno" name="hausnummer" required maxlength="8" pattern="[0-9]{1,4}(\.[0-9]{1,2})?[a-zA-Z]?" placeholder="12a">
                       <div class="invalid-feedback">z.B. 12 oder 12a</div>
                     </div>
                     <div class="col-4 col-sm-3">
                       <label class="form-label" for="apply-zip">PLZ</label>
-                      <input type="text" class="form-control" id="apply-zip" name="plz" autocomplete="postal-code" inputmode="numeric" required pattern="[1-9][0-9]{3}" maxlength="4" placeholder="8400" aria-describedby="apply-zip-help" />
+                      <input type="text" class="form-control" id="apply-zip" name="plz" autocomplete="postal-code" inputmode="numeric" required pattern="[1-9][0-9]{3}" maxlength="4" placeholder="8400" aria-describedby="apply-zip-help">
                       <div id="apply-zip-help" class="form-text">4-stellig</div>
                       <div class="invalid-feedback" id="apply-zip-error">4-stellige PLZ</div>
                     </div>
                     <div class="col-8 col-sm-9">
                       <label class="form-label" for="apply-city">Ort</label>
                       <input type="text" class="form-control" id="apply-city" name="ort" autocomplete="address-level2" required maxlength="60" placeholder="Winterthur"
-                             pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '\-\.\/]+[A-Za-zÀ-ÖØ-öø-ÿ]+)*\.?" />
+                             pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '\-\.\/]+[A-Za-zÀ-ÖØ-öø-ÿ]+)*\.?">
                       <div class="invalid-feedback" id="apply-city-error">Bitte gib deinen Wohnort ein (ohne Zahlen).</div>
                     </div>
                   </div>
@@ -685,7 +684,7 @@
                     <div class="col-12">
                       <label class="form-label" for="apply-email">E-Mail</label>
                       <div class="apply-icon-field">
-                        <input type="email" class="form-control" id="apply-email" name="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" placeholder="name@beispiel.ch" aria-describedby="apply-email-help" />
+                        <input type="email" class="form-control" id="apply-email" name="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" placeholder="name@beispiel.ch" aria-describedby="apply-email-help">
                         <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
                         <div class="invalid-feedback">Bitte gib eine gültige E-Mail-Adresse ein.</div>
                       </div>
@@ -695,7 +694,7 @@
                       <label class="form-label" for="apply-phone">Handy-Nummer</label>
                       <div class="apply-icon-field">
                         <input type="tel" class="form-control" id="apply-phone" name="handy" autocomplete="tel" inputmode="tel" required
-                               pattern="(\+41|0041|0)\s?7[5-9](\s?[0-9]){7}" placeholder="079 123 45 67" aria-describedby="apply-phone-help" />
+                               pattern="(\+41|0041|0)\s?7[5-9](\s?[0-9]){7}" placeholder="079 123 45 67" aria-describedby="apply-phone-help">
                         <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
                         <div class="invalid-feedback">Bitte gib eine Schweizer Handy-Nummer ein.</div>
                       </div>
@@ -705,15 +704,15 @@
                       <span class="form-label d-block" id="apply-contactpref-label">Bevorzugte Kontaktaufnahme</span>
                       <div class="apply-radios" role="radiogroup" aria-labelledby="apply-contactpref-label">
                         <div class="form-check">
-                          <input class="form-check-input" type="radio" name="kontaktart" id="apply-pref-mail" value="email" required checked />
+                          <input class="form-check-input" type="radio" name="kontaktart" id="apply-pref-mail" value="email" required checked>
                           <label class="form-check-label" for="apply-pref-mail">E-Mail</label>
                         </div>
                         <div class="form-check">
-                          <input class="form-check-input" type="radio" name="kontaktart" id="apply-pref-phone" value="telefon" />
+                          <input class="form-check-input" type="radio" name="kontaktart" id="apply-pref-phone" value="telefon">
                           <label class="form-check-label" for="apply-pref-phone">Anruf (werktags 8–17 Uhr)</label>
                         </div>
                         <div class="form-check">
-                          <input class="form-check-input" type="radio" name="kontaktart" id="apply-pref-sms" value="sms" />
+                          <input class="form-check-input" type="radio" name="kontaktart" id="apply-pref-sms" value="sms">
                           <label class="form-check-label" for="apply-pref-sms">SMS</label>
                         </div>
                       </div>
@@ -740,14 +739,14 @@
                     </div>
                     <div class="col-sm-6">
                       <label class="form-label" for="apply-cv">Lebenslauf</label>
-                      <input type="file" class="form-control" id="apply-cv" name="lebenslauf" accept=".pdf,application/pdf" required aria-describedby="apply-cv-help" />
+                      <input type="file" class="form-control" id="apply-cv" name="lebenslauf" accept=".pdf,application/pdf" required aria-describedby="apply-cv-help">
                       <div id="apply-cv-help" class="form-text">PDF, höchstens 5 MB</div>
                       <div class="invalid-feedback" id="apply-cv-error">Bitte lade deinen Lebenslauf als PDF hoch (max. 5 MB).</div>
                     </div>
                     <div class="col-sm-6">
                       <label class="form-label" for="apply-portfolio">Portfolio <span class="apply-optional">optional</span></label>
                       <div class="apply-icon-field">
-                        <input type="url" class="form-control" id="apply-portfolio" name="portfolio" autocomplete="url" pattern="https?://[^\s\/]+\.[^\s]{2,}" placeholder="https://github.com/…" aria-describedby="apply-portfolio-help" />
+                        <input type="url" class="form-control" id="apply-portfolio" name="portfolio" autocomplete="url" pattern="https?://[^\s\/]+\.[^\s]{2,}" placeholder="https://github.com/…" aria-describedby="apply-portfolio-help">
                         <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg>
                         <div class="invalid-feedback">Bitte gib eine vollständige Adresse mit https:// ein.</div>
                       </div>
@@ -766,7 +765,7 @@
                 <p class="apply-desc">Was mit deinen Daten passiert.</p>
                 <div class="apply-fields">
                   <div class="form-check apply-consent">
-                    <input class="form-check-input" type="checkbox" id="apply-consent" name="datenschutz" value="akzeptiert" required aria-describedby="apply-consent-help" />
+                    <input class="form-check-input" type="checkbox" id="apply-consent" name="datenschutz" value="akzeptiert" required aria-describedby="apply-consent-help">
                     <label class="form-check-label" for="apply-consent">Ich akzeptiere die Datenschutzbestimmungen</label>
                     <div id="apply-consent-help" class="form-text">
                       Wir nutzen deine Angaben nur für diese Bewerbung.
@@ -809,13 +808,13 @@
   <div id="ev-modal" class="ev-modal" role="dialog" aria-modal="true" aria-labelledby="ev-modal-title" hidden>
     <button id="ev-modal-close" class="ev-modal-close liquid-glass lg-btn" data-scale="26" data-bevel="10" data-aberration="2" type="button" aria-label="Schliessen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
     <div class="ev-modal-media">
-      <img id="ev-modal-img" alt="" />
+      <img id="ev-modal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
       <span id="ev-modal-rank" class="ev-rank-pill"></span>
     </div>
     <div class="ev-modal-body">
       <div class="ev-modal-head">
         <div>
-          <h3 id="ev-modal-title" class="ev-modal-title"></h3>
+          <h3 id="ev-modal-title" class="ev-modal-title">Ladestation</h3>
           <p id="ev-modal-sub" class="ev-modal-sub"></p>
         </div>
         <button id="ev-modal-map" class="ui-btn ui-btn-default liquid-glass lg-btn" data-scale="26" data-bevel="10" data-aberration="2" type="button"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Karte</button>
@@ -839,7 +838,7 @@
     </div>
     <div class="tui-bar">
       <label class="tui-field tui-field-station"><span class="tui-caret-sym" aria-hidden="true">▸</span>
-        <input id="tui-station" class="tui-input" type="text" autocomplete="off" spellcheck="false" aria-label="Haltestelle" />
+        <input id="tui-station" class="tui-input" type="text" autocomplete="off" spellcheck="false" aria-label="Haltestelle">
       </label>
       <div class="tui-seg" role="group" aria-label="Tafel">
         <button id="tui-dep" class="tui-btn is-on" type="button" aria-pressed="true">abfahrt</button>
@@ -886,7 +885,7 @@
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="cmdk-input" class="cmdk-input" type="text" autocomplete="off" spellcheck="false"
              placeholder="Befehl, Ort, PLZ oder Haltestelle …"
-             role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" />
+             role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
       <kbd class="cmdk-kbd">Esc</kbd>
     </div>
     <ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Befehle"></ul>
@@ -905,6 +904,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <script src="app.js?v=2026-12-10h"></script>
+  <script src="app.js?v=2026-12-10i"></script>
 </body>
 </html>

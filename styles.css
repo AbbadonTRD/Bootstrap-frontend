@@ -3862,3 +3862,6 @@ html[data-mode="light"] .coin-list li.is-active, html[data-mode="light"] .coin-l
 #card-weather .mw-details-open.has-label:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 0 0 2px rgba(255,255,255,.75); }
 html[data-mode="light"] #card-weather .mw-details-open.has-label { box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 1px 2px rgba(20,28,40,.08); }
 html[data-mode="light"] #card-weather .mw-details-open.has-label:focus-visible { box-shadow: 0 0 0 2px var(--mw-ink); }
+
+/* Validierung: Kryptoname ist jetzt eine echte Überschrift (h2) – sieht aus wie vorher */
+h2.wallet-title { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; line-height: inherit; }

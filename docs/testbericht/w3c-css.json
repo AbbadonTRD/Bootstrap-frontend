@@ -1,0 +1,1007 @@
+{
+  "cssvalidation" : {
+     "uri"       : "https://bootstrap.duneify.com/styles.css",
+     "checkedby" : "http://www.w3.org/2005/07/css-validator",
+     "csslevel"  : "css3",
+     "date"      : "2026-12-10T10:21:43Z",
+     "timestamp" : "1796898103984",
+     "validity"  : false,
+     "result"    : {
+		"errorcount"   : 37,
+		"warningcount" : 81
+                   }
+       ,
+     "errors"    : [
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 876, 
+	"context" : ".flipboard",
+        "type"    : "noexistence-at-all",
+	"message" : "Property \u201Ccontainer-type\u201D doesn't exist : "
+      }
+     ,
+
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 882, 
+	"context" : ".flap",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 1474, 
+	"context" : ".liquid-glass::after",
+        "type"    : "few-value",
+	"message" : "too few values for the property \u201Clinear-gradient\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 1476, 
+	"context" : ".liquid-glass::after",
+        "type"    : "few-value",
+	"message" : "too few values for the property \u201Clinear-gradient\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 1752, 
+	"context" : "",
+        "type"    : "noexistence-typo",
+	"message" : "Property \u201Cd\u201D doesn't exist. The closest matching property name is \u201C//\u201D : "
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2446, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2447, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2448, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2451, 
+	"context" : "#card-weather",
+        "type"    : "value",
+	"message" : "\u201C--mw-top\u201D is not a \u201Ctransition\u201D value : "
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2585, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2586, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2587, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2588, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2589, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2590, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2591, 
+	"context" : ":root",
+        "type"    : "value",
+	"message" : "\u201C--pg1\u201D is not a \u201Ctransition\u201D value : "
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2726, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2729, 
+	"context" : "#card-weather",
+        "type"    : "value",
+	"message" : "\u201C--mw-top\u201D is not a \u201Ctransition\u201D value : "
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2750, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2753, 
+	"context" : ".mw-sky > .mw-rays, .page-sky > .page-sky-rays",
+        "type"    : "value",
+	"message" : "\u201Cvar(--ray-rot)\u201D is not a \u201Crepeating-conic-gradient\u201D value"
+      }
+     ,
+
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2761, 
+	"context" : ".page-sky > .page-sky-rays",
+        "type"    : "value",
+	"message" : "\u201Cvar(--ray-rot)\u201D is not a \u201Crepeating-conic-gradient\u201D value"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2815, 
+	"context" : ".mw-mountains .mw-ridge-rim",
+        "type"    : "noexistence-at-all",
+	"message" : "Property \u201Cvector-effect\u201D doesn't exist : "
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2928, 
+	"context" : ".lg-fallback .liquid-glass::after",
+        "type"    : "few-value",
+	"message" : "too few values for the property \u201Clinear-gradient\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 2930, 
+	"context" : ".lg-fallback .liquid-glass::after",
+        "type"    : "few-value",
+	"message" : "too few values for the property \u201Clinear-gradient\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3298, 
+	"context" : ".mw-sun-scene .mw-sun-path",
+        "type"    : "noexistence-at-all",
+	"message" : "Property \u201Cvector-effect\u201D doesn't exist : "
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3300, 
+	"context" : ".mw-sun-scene .mw-sun-done",
+        "type"    : "noexistence-at-all",
+	"message" : "Property \u201Cvector-effect\u201D doesn't exist : "
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3472, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3473, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3474, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3475, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3476, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3477, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3478, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3479, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3480, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3481, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+ 
+      { 
+	"source" : "https://bootstrap.duneify.com/styles.css",
+	"line"  : 3496, 
+	"context" : ".page-sky",
+        "type"    : "value",
+	"message" : "\u201C--pg1\u201D is not a \u201Ctransition\u201D value : "
+      }
+                   ]
+       ,
+     "warnings"   : [
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 77,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 78,
+         "message" :  "\u201C-webkit-font-smoothing\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 83,
+         "message" :  "The property \u201Cclip\u201D is deprecated",
+         "type"    :  "deprecatedproperty",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 386,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 486,
+         "message" :  "\u201C-webkit-background-clip\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 486,
+         "message" :  "The value \u201Ctext\u201D is deprecated",
+         "type"    :  "deprecated",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 552,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 598,
+         "message" :  "\u201Cauto\u201D is not defined by any specification as an allowed value for \u201Cpointer-events\u201D, but is supported in multiple browsers",
+         "type"    :  "value-unofficial",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 684,
+         "message" :  "\u201C-webkit-background-clip\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 733,
+         "message" :  "\u201Cauto\u201D is not defined by any specification as an allowed value for \u201Cpointer-events\u201D, but is supported in multiple browsers",
+         "type"    :  "value-unofficial",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 774,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 804,
+         "message" :  "\u201C-webkit-box\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 804,
+         "message" :  "\u201C-webkit-line-clamp\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 804,
+         "message" :  "\u201C-webkit-box-orient\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 920,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 937,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 944,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 957,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 959,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1075,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1096,
+         "message" :  "\u201C-ms-overflow-style\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1100,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1103,
+         "message" :  "\u201C::-webkit-scrollbar\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1386,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1452,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1475,
+         "message" :  "\u201C-webkit-mask-composite\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1518,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1572,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1576,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1617,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1681,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1695,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1759,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1820,
+       "context" :  ".tui-track i.is-end", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1833,
+       "context" :  ".tui-stop:last-child .rail i", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 1833,
+       "context" :  ".tui-stop:last-child .rail i", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2135,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2165,
+         "message" :  "\u201C-webkit-hyphens\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2244,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2289,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2350,
+         "message" :  "\u201C-webkit-overflow-scrolling\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2433,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2434,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2435,
+         "message" :  "\u201C-webkit-tap-highlight-color\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2436,
+         "message" :  "\u201C::-webkit-search-decoration\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2436,
+         "message" :  "\u201C::-webkit-search-cancel-button\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2436,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2628,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2721,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2754,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2762,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2775,
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2775,
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2775,
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2775,
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2799,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2844,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2850,
+         "message" :  "\u201C-webkit-user-select\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2860,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2891,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2902,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2929,
+         "message" :  "\u201C-webkit-mask-composite\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2947,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2950,
+         "message" :  "\u201C-webkit-tap-highlight-color\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2955,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 2960,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3091,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3094,
+         "message" :  "\u201C::-webkit-scrollbar\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3155,
+       "context" :  "html[data-mode=\"light\"] .wallet-toggle[aria-checked=\"true\"]", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3199,
+       "context" :  "html[data-mode=\"light\"] .tui-stop:last-child .rail i", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3199,
+       "context" :  "html[data-mode=\"light\"] .tui-stop:last-child .rail i", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3199,
+       "context" :  "html[data-mode=\"light\"] .tui-stop:last-child .rail i", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3347,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3387,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3453,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3509,
+         "message" :  "\u201C-webkit-mask-image\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3645,
+       "context" :  ".apply .was-validated .form-check-input:valid:checked", 
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3716,
+         "message" :  "Same color for \u201Cbackground-color\u201D and \u201Cborder-color\u201D",
+         "type"    :  "same-colors",
+         "level"   : 1
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3730,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3815,
+         "message" :  "\u201C-webkit-backdrop-filter\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://bootstrap.duneify.com/styles.css",
+         "line"    : 3857,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+                     ]
+    }
+}

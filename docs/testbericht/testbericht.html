@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Testbericht – Bootstrap Dashboard</title>
+<!-- Quelle für docs/Testbericht.pdf – wird mit Edge/Chrome (headless) als A4-PDF gedruckt -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 17mm 16mm 19mm; }
+  @page :first { margin: 0; }
+  :root {
+    --ink: #18181b; --muted: #5f5f68; --line: #e4e4ea; --soft: #f6f6f9;
+    --lav: #ab9ff2; --brand: #6d5fd3; --lav-bg: #f1effd; --lav-ink: #3b2f80;
+    --good: #0b9f57; --good-bg: #e7f8ef; --mid: #c77800; --mid-bg: #fff4e0; --bad: #d93b30; --bad-bg: #fdecea;
+    --code: #1e1b2e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 400 10.2pt/1.55 "Ubuntu", system-ui, sans-serif; color: var(--ink); }
+  p { margin: 0 0 8pt; }
+  b, strong { font-weight: 500; }
+  a { color: var(--brand); text-decoration: none; }
+  code, .mono { font-family: "Ubuntu Mono", ui-monospace, monospace; font-size: .98em; }
+  code { background: var(--lav-bg); color: var(--lav-ink); padding: 0 3pt; border-radius: 3pt; }
+
+  /* ── Titelseite ── */
+  .cover {
+    height: 297mm; width: 210mm; position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(ellipse 70% 50% at 85% 10%, rgba(171,159,242,.45), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 0% 100%, rgba(109,95,211,.35), transparent 60%),
+      linear-gradient(160deg, #1d1b2b 0%, #121218 60%, #0d0d12 100%);
+    padding: 22mm 20mm 18mm; display: flex; flex-direction: column;
+  }
+  .cover::before { /* feines Punktraster wie auf der Website */
+    content: ""; position: absolute; inset: 0; opacity: .22;
+    background-image: radial-gradient(rgba(255,255,255,.55) .6pt, transparent .7pt); background-size: 12pt 12pt;
+    -webkit-mask: linear-gradient(180deg, #000, transparent 70%); mask: linear-gradient(180deg, #000, transparent 70%);
+  }
+  .cover > * { position: relative; }
+  .cover-kicker { display: inline-flex; align-items: center; gap: 7pt; font-size: 9.5pt; letter-spacing: .06em; color: #d9d3ff; }
+  .cover-kicker i { width: 7pt; height: 7pt; border-radius: 50%; background: var(--lav); box-shadow: 0 0 0 3pt rgba(171,159,242,.25); }
+  .cover h1 { font-size: 54pt; line-height: .98; font-weight: 700; letter-spacing: -.02em; margin: 14mm 0 5mm; }
+  .cover h1 span { color: #fff; text-shadow: 0 0 40pt rgba(171,159,242,.45); }
+  .cover .lead { font-size: 13pt; line-height: 1.45; color: #d6d6de; max-width: 140mm; font-weight: 300; }
+  .cover-shot {
+    margin: 11mm -32mm 0 18mm; border-radius: 9pt; overflow: hidden; transform: rotate(-3deg);
+    box-shadow: 0 30pt 60pt -20pt rgba(0,0,0,.8), 0 0 0 1pt rgba(255,255,255,.12);
+    background: #1c1c22;
+  }
+  .cover-shot .bar { height: 15pt; display: flex; align-items: center; gap: 4pt; padding: 0 8pt; background: #26262e; font-size: 7pt; color: #9c9cab; }
+  .cover-shot .bar i { width: 5pt; height: 5pt; border-radius: 50%; background: #4a4a55; }
+  .cover-shot .bar span { margin-left: 8pt; }
+  .cover-shot img { display: block; width: 100%; height: 78mm; object-fit: cover; object-position: 0 0; }
+  .cover-stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7pt; }
+  .cover-stat { border-radius: 9pt; padding: 9pt 10pt; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 .8pt rgba(255,255,255,.14); }
+  .cover-stat b { display: block; font-size: 17pt; font-weight: 700; line-height: 1.1; }
+  .cover-stat span { font-size: 8pt; color: #b9b9c6; }
+  .cover-stat b em { font-style: normal; color: #6ee7a0; }
+  .cover-meta { margin-top: 9mm; display: flex; gap: 18pt; flex-wrap: wrap; font-size: 8.6pt; color: #a9a9b8; border-top: .8pt solid rgba(255,255,255,.14); padding-top: 8pt; }
+  .cover-meta b { color: #fff; font-weight: 500; display: block; font-size: 9.2pt; }
+
+  /* ── Inhalt ── */
+  .break { break-before: page; }
+  h1.sec {
+    font-size: 21pt; line-height: 1.15; margin: 0 0 4pt; font-weight: 700; letter-spacing: -.01em;
+    display: flex; align-items: center; gap: 10pt;
+  }
+  h1.sec .no {
+    flex: none; display: inline-grid; place-items: center; width: 26pt; height: 26pt; border-radius: 8pt;
+    background: linear-gradient(140deg, var(--lav), var(--brand)); color: #fff; font-size: 13pt;
+  }
+  .sec-lead { color: var(--muted); font-size: 10.8pt; margin: 0 0 14pt; padding-bottom: 10pt; border-bottom: 1pt solid var(--line); }
+  h2 { font-size: 13.2pt; margin: 16pt 0 6pt; font-weight: 700; break-after: avoid; }
+  h2 small { font-weight: 400; color: var(--muted); font-size: 9.5pt; margin-left: 6pt; }
+  h3 { font-size: 10.8pt; margin: 12pt 0 4pt; font-weight: 700; break-after: avoid; }
+  ul, ol { margin: 0 0 8pt; padding-left: 14pt; }
+  li { margin: 1.5pt 0; }
+  li::marker { color: var(--brand); }
+
+  .card { border: .8pt solid var(--line); border-radius: 9pt; padding: 10pt 12pt; margin: 0 0 9pt; break-inside: avoid; background: #fff; }
+  .card.soft { background: var(--soft); border-color: transparent; }
+  .card h3 { margin-top: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9pt; }
+  .grid2 > .card, .grid3 > .card { margin: 0; }
+
+  .callout { border-radius: 9pt; padding: 9pt 12pt 9pt 34pt; margin: 6pt 0 10pt; position: relative; break-inside: avoid; font-size: 9.8pt; }
+  .callout::before { position: absolute; left: 11pt; top: 8pt; font-weight: 700; width: 15pt; height: 15pt; border-radius: 50%; display: grid; place-items: center; font-size: 9pt; color: #fff; }
+  .callout.info { background: var(--lav-bg); color: var(--lav-ink); } .callout.info::before { content: "i"; background: var(--brand); }
+  .callout.tip { background: var(--good-bg); color: #0b5b35; } .callout.tip::before { content: "✓"; background: var(--good); }
+  .callout.warn { background: var(--mid-bg); color: #7a4a00; } .callout.warn::before { content: "!"; background: var(--mid); }
+  .callout p:last-child { margin: 0; }
+
+  table.t { width: 100%; border-collapse: separate; border-spacing: 0; margin: 4pt 0 11pt; font-size: 9pt; break-inside: auto; }
+  table.t th { text-align: left; font-weight: 500; color: var(--muted); font-size: 8pt; letter-spacing: .04em; text-transform: uppercase; padding: 5pt 7pt; border-bottom: 1pt solid var(--ink); }
+  table.t td { padding: 5pt 7pt; border-bottom: .7pt solid var(--line); vertical-align: top; }
+  table.t tr { break-inside: avoid; }
+  #sec-5 table.t td { padding: 4pt 7pt; line-height: 1.45; }
+  table.t td:first-child { font-weight: 500; }
+  table.t.plain td:first-child { font-weight: 400; }
+  table.t .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .pill { display: inline-block; border-radius: 99pt; padding: 0 6pt; font-size: 8pt; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+  .pill.err { background: var(--bad-bg); color: var(--bad); } .pill.wrn { background: var(--mid-bg); color: var(--mid); }
+  .pill.inf { background: var(--lav-bg); color: var(--lav-ink); } .pill.ok { background: var(--good-bg); color: var(--good); }
+  .pill.fp { background: #eef0f3; color: #4b5563; }
+
+  /* Zahlen-Kacheln */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0 10pt; }
+  .stat { border-radius: 9pt; padding: 9pt 11pt; background: var(--soft); break-inside: avoid; }
+  .stat b { font-size: 22pt; font-weight: 700; line-height: 1; display: block; }
+  .stat span { font-size: 8.6pt; color: var(--muted); }
+  .stat.err b { color: var(--bad); } .stat.wrn b { color: var(--mid); } .stat.inf b { color: var(--brand); } .stat.ok b { color: var(--good); }
+
+  /* Fehler-Karten mit Vorher/Nachher-Code */
+  .issue { border: .8pt solid var(--line); border-radius: 9pt; margin: 0 0 9pt; break-inside: avoid; overflow: hidden; }
+  .issue-head { display: flex; align-items: center; gap: 8pt; padding: 7pt 11pt; background: var(--soft); border-bottom: .8pt solid var(--line); }
+  .issue-head .n { font-weight: 700; color: var(--bad); }
+  .issue-head .ln { margin-left: auto; font-size: 8pt; color: var(--muted); }
+  .issue-body { padding: 8pt 11pt 9pt; }
+  .issue .msg { font-family: "Ubuntu Mono", monospace; font-size: 8.6pt; color: var(--bad); margin-bottom: 5pt; }
+  .issue p { font-size: 9.4pt; }
+  pre.code {
+    margin: 4pt 0 2pt; padding: 7pt 9pt; border-radius: 6pt; background: var(--code); color: #e6e3ff;
+    font: 400 8.3pt/1.45 "Ubuntu Mono", monospace; white-space: pre-wrap; word-break: break-word; break-inside: avoid;
+  }
+  pre.code .del { display: block; background: rgba(255,90,80,.16); color: #ffb4ad; margin: 0 -9pt; padding: 0 9pt; }
+  pre.code .add { display: block; background: rgba(60,220,140,.14); color: #9ff0c4; margin: 0 -9pt; padding: 0 9pt; }
+  pre.code .c { color: #8f8aa8; }
+  pre.code .hl { color: #ffd479; }
+
+  /* Ablauf */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0 10pt; }
+  .step { counter-increment: s; border-radius: 9pt; padding: 9pt 10pt 9pt; background: var(--soft); position: relative; break-inside: avoid; font-size: 9pt; }
+  .step::before { content: counter(s); display: inline-grid; place-items: center; width: 16pt; height: 16pt; border-radius: 50%; background: var(--ink); color: #fff; font-size: 8pt; font-weight: 700; margin-bottom: 4pt; }
+  .step b { display: block; font-size: 9.8pt; margin-bottom: 1pt; }
+
+  /* Score-Ringe */
+  .gauges { display: grid; grid-template-columns: 70pt repeat(4, 1fr); align-items: center; gap: 6pt; margin: 4pt 0 6pt; }
+  .gauges .lbl { font-weight: 700; font-size: 10pt; }
+  .gauges .lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 8pt; }
+  .gauge { text-align: center; font-size: 8.4pt; color: var(--muted); }
+  .gauge svg { width: 54pt; height: 54pt; display: block; margin: 0 auto 2pt; }
+  .scale { display: flex; gap: 14pt; font-size: 8pt; color: var(--muted); margin: 2pt 0 10pt; }
+  .scale i { display: inline-block; width: 8pt; height: 8pt; border-radius: 2pt; margin-right: 4pt; vertical-align: -1pt; }
+
+  /* Messwert-Balken */
+  .metric { display: grid; grid-template-columns: 112pt 1fr 1fr; gap: 10pt; align-items: center; padding: 7pt 0; border-bottom: .7pt solid var(--line); break-inside: avoid; }
+  .metric .name b { display: block; font-size: 9.8pt; }
+  .metric .name span { font-size: 8pt; color: var(--muted); }
+  .mbar { font-size: 8pt; color: var(--muted); }
+  .mbar .track { position: relative; height: 7pt; border-radius: 4pt; display: flex; overflow: hidden; margin: 3pt 0 2pt; }
+  .mbar .track i { display: block; height: 100%; }
+  .mbar .mark { position: absolute; top: -3pt; width: 2.4pt; height: 13pt; border-radius: 2pt; background: var(--ink); box-shadow: 0 0 0 1.4pt #fff; }
+  .mbar .val { font-weight: 700; color: var(--ink); font-size: 9.6pt; }
+  .mbar .val em { font-style: normal; font-weight: 500; font-size: 8pt; margin-left: 4pt; }
+
+  /* Gewichtung */
+  .weights { display: flex; height: 22pt; border-radius: 6pt; overflow: hidden; margin: 6pt 0 4pt; font-size: 8pt; color: #fff; font-weight: 500; }
+  .weights div { display: grid; place-items: center; }
+
+  /* Inhaltsverzeichnis */
+  .toc { list-style: none; padding: 0; margin: 6pt 0 14pt; }
+  .toc li { display: flex; align-items: baseline; gap: 6pt; padding: 4.5pt 0; border-bottom: .7pt dashed var(--line); margin: 0; }
+  .toc li .tn { width: 18pt; font-weight: 700; color: var(--brand); }
+  .toc li .tt { font-weight: 500; }
+  .toc li .tt small { display: block; font-weight: 400; color: var(--muted); font-size: 8.4pt; }
+  .toc li .tp { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .toc li.sub { padding-left: 24pt; font-size: 9.2pt; border-bottom-style: dotted; }
+
+  .kv { display: grid; grid-template-columns: 92pt 1fr; gap: 3pt 10pt; font-size: 9.3pt; margin: 0; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; }
+  .tag { display: inline-block; font-size: 7.6pt; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--brand); margin-bottom: 2pt; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.8pt; }
+  .end { margin-top: 18pt; padding: 12pt 14pt; border-radius: 9pt; background: linear-gradient(140deg, #1d1b2b, #121218); color: #e9e7f7; break-inside: avoid; }
+  .end b { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ TITELSEITE ════════════════ -->
+<section class="cover">
+  <div class="cover-kicker"><i></i>Modul Webentwicklung · Validieren &amp; Testen</div>
+  <h1><span>Testbericht</span></h1>
+  <p class="lead">Validierung mit dem W3C-Validator und Analyse mit Google PageSpeed Insights (Lighthouse) für die Website <b style="color:#fff;font-weight:500">Bootstrap Dashboard</b>, mit Erklärungen zu allen Werkzeugen, Messwerten und Begriffen.</p>
+  <div class="cover-shot">
+    <div class="bar"><i></i><i></i><i></i><span>bootstrap.duneify.com</span></div>
+    <img src="../screenshots/overview.webp" alt="">
+  </div>
+  <div class="cover-stats">
+    <div class="cover-stat"><b>6 → <em>0</em></b><span>HTML-Fehler (W3C) vorher → nachher</span></div>
+    <div class="cover-stat"><b>49 → <em>0</em></b><span>Meldungen insgesamt im HTML-Validator</span></div>
+    <div class="cover-stat"><b>93 · 96</b><span>Performance · Barrierefreiheit (PSI)</span></div>
+    <div class="cover-stat"><b>100 · 91</b><span>Best Practices · SEO (PSI)</span></div>
+  </div>
+  <div class="cover-meta">
+    <div><b>Website</b>bootstrap.duneify.com</div>
+    <div><b>Repository</b>github.com/AbbadonTRD/Bootstrap-frontend</div>
+    <div><b>Datum</b>10. Dezember 2026</div>
+    <div><b>Erstellt von</b>Tiago</div>
+  </div>
+</section>
+
+<!-- ════════════════ INHALT + ZUSAMMENFASSUNG ════════════════ -->
+<section class="break">
+  <h1 class="sec">Inhalt</h1>
+  <ol class="toc" id="toc">
+    <li data-to="sec-1"><span class="tn">1</span><span class="tt">Auftrag und Vorgehen<small>Was verlangt war und in welchen Schritten gearbeitet wurde</small></span><span class="tp"></span></li>
+    <li data-to="sec-2"><span class="tn">2</span><span class="tt">Grundlagen<small>Was die SELFHTML-Artikel erklären, und die Werkzeuge im Überblick</small></span><span class="tp"></span></li>
+    <li data-to="sec-3"><span class="tn">3</span><span class="tt">Aufgabe 1: Validierung mit dem W3C-Validator<small>HTML vorher, die Fehler im Detail, nachher; CSS-Validierung</small></span><span class="tp"></span></li>
+    <li data-to="sec-4"><span class="tn">4</span><span class="tt">Aufgabe 2: PageSpeed Insights<small>Punktzahlen, Messwerte und Analyse jedes Hinweises</small></span><span class="tp"></span></li>
+    <li data-to="sec-5"><span class="tn">5</span><span class="tt">Glossar<small>Alle Fachbegriffe kurz erklärt</small></span><span class="tp"></span></li>
+    <li data-to="sec-6"><span class="tn">6</span><span class="tt">Fazit und Empfehlungen<small>Was als Nächstes am meisten bringt</small></span><span class="tp"></span></li>
+    <li data-to="sec-7"><span class="tn">A</span><span class="tt">Anhang<small>Links, Rohdaten, Commits</small></span><span class="tp"></span></li>
+  </ol>
+
+  <h2>Zusammenfassung</h2>
+  <div class="grid2">
+    <div class="card soft">
+      <span class="tag">Aufgabe 1 · W3C-Validator</span>
+      <p>Der HTML-Validator fand <b>6 Fehler, 11 Warnungen und 32 Hinweise</b>. Alle wurden behoben (Commit <code>42cc74f</code>), die Seite wurde neu veröffentlicht und <b>live ohne eine einzige Meldung</b> geprüft.</p>
+      <p class="small muted">Der CSS-Validator meldete 37 Fehler. Alle sind Fehlalarme, weil er neuere, gültige CSS-Funktionen noch nicht kennt.</p>
+    </div>
+    <div class="card soft">
+      <span class="tag">Aufgabe 2 · PageSpeed Insights</span>
+      <p>Mobil und Desktop erreichen <b>93 / 96 / 100 / 91</b> (Performance / Barrierefreiheit / Best Practices / SEO). Alle Kategorien sind im grünen Bereich.</p>
+      <p class="small muted">Am meisten Potenzial gibt es bei blockierenden Skripten auf dem Handy und bei ungenutztem Code. Je eine kleine Änderung würde Barrierefreiheit und SEO auf 100 bringen.</p>
+    </div>
+  </div>
+  <div class="callout info"><p><b>Wichtigste Erkenntnis:</b> Ein Validator prüft, ob der Code <i>richtig geschrieben</i> ist. Lighthouse prüft, wie <i>schnell, zugänglich und auffindbar</i> die Seite ist. Beide Werkzeuge ergänzen sich, und beide brauchen einen Menschen, der die Meldungen einordnet, denn keines erkennt alles und beide melden auch Fehlalarme.</p></div>
+</section>
+
+<!-- ════════════════ 1 AUFTRAG UND VORGEHEN ════════════════ -->
+<section class="break" id="sec-1">
+  <h1 class="sec"><span class="no">1</span>Auftrag und Vorgehen</h1>
+  <p class="sec-lead">Zwei Aufgaben: die Website mit dem W3C-Validator prüfen und die kritischsten Fehler beheben, dann die Website mit PageSpeed Insights testen und die Resultate analysieren.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Aufgabe 1</span>
+      <h3>Validieren und korrigieren</h3>
+      <ul class="small">
+        <li>Website mit dem Validator des W3C prüfen</li>
+        <li>Resultate in einem Dokument festhalten</li>
+        <li>Die kritischsten Fehler beheben, in einem Commit bündeln und die Website neu veröffentlichen</li>
+        <li>Mit dem Validator bestätigen, dass die Fehler weg sind</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Aufgabe 2</span>
+      <h3>Testen mit PageSpeed Insights</h3>
+      <ul class="small">
+        <li>Website mit PageSpeed Insights (Lighthouse) testen</li>
+        <li>Resultate in einem Dokument festhalten</li>
+        <li>Verstehen, was hinter den einzelnen Tests steht</li>
+        <li>Korrekturen müssen <b>nicht</b> umgesetzt werden</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Das getestete Projekt</h2>
+  <p>Das <b>Bootstrap Dashboard</b> ist eine einzelne HTML-Seite mit Bootstrap 5.3, eigenem CSS und jQuery. Sie zeigt Live-Daten aus mehreren öffentlichen Schnittstellen: Katzenbilder, Kryptopreise mit Kursverlauf (Highcharts), Wetter für Zürich, Ladestationen, eine Karte (Leaflet) und ÖV-Abfahrten. Dazu gibt es ein Bewerbungsformular. Die Seite wird über <b>GitHub Pages</b> unter <a href="https://bootstrap.duneify.com">bootstrap.duneify.com</a> veröffentlicht. Jeder Push auf den Branch <code>main</code> ist nach etwa einer Minute online.</p>
+
+  <h2>Vorgehen</h2>
+  <div class="steps">
+    <div class="step"><b>Grundlagen lesen</b>Die SELFHTML-Artikel „Validator“ und „Webseiten auf Barrierefreiheit testen“</div>
+    <div class="step"><b>Live validieren</b>HTML mit dem Nu Html Checker, CSS mit dem CSS-Validator, beide über die Adresse der Live-Seite</div>
+    <div class="step"><b>Fehler beheben</b>Alle Fehler, Warnungen und Hinweise im HTML; lokal geprüft, bevor veröffentlicht wurde</div>
+    <div class="step"><b>Commit und Veröffentlichung</b>Ein Commit <code>42cc74f</code>, Push auf <code>main</code>, GitHub Pages veröffentlicht automatisch</div>
+    <div class="step"><b>Nachkontrolle</b>Live-Seite erneut validiert: 0 Meldungen; Aussehen und Funktion im Browser geprüft</div>
+    <div class="step"><b>PageSpeed Insights</b>Test auf pagespeed.web.dev für Mobil und Desktop; jeden Hinweis analysiert</div>
+  </div>
+  <div class="callout tip"><p><b>Warum zuerst lokal prüfen?</b> Der Validator kann auch eingefügten Code prüfen („Text input“). So war schon vor dem Veröffentlichen klar, dass die Korrekturen stimmen. Die Live-Prüfung danach bestätigt, dass auch wirklich die neue Version online ist.</p></div>
+</section>
+
+<!-- ════════════════ 2 GRUNDLAGEN ════════════════ -->
+<section class="break" id="sec-2">
+  <h1 class="sec"><span class="no">2</span>Grundlagen</h1>
+  <p class="sec-lead">Was die beiden SELFHTML-Artikel erklären, und was die eingesetzten Werkzeuge sind, wofür man sie braucht und wie man sie bedient.</p>
+
+  <h2>2.1 Was ist ein Validator? <small>SELFHTML: „Validator“</small></h2>
+  <p>Ein <b>Validator</b> ist ein Programm, das die <b>formale Gültigkeit</b> eines Dokuments prüft. Er vergleicht den Code mit den Regeln der Sprache, ähnlich wie eine Rechtschreibprüfung die Grammatik prüft. Ein HTML-Validator findet laut SELFHTML:</p>
+  <table class="t">
+    <tr><th>Fehlerart</th><th>Beispiel</th></tr>
+    <tr><td>Fehlende Pflicht-Elemente</td><td>kein <code>&lt;title&gt;</code> im <code>&lt;head&gt;</code></td></tr>
+    <tr><td>Elemente am falschen Ort</td><td><code>&lt;span&gt;</code> als direktes Kind von <code>&lt;ul&gt;</code> (dort sind nur <code>&lt;li&gt;</code> erlaubt)</td></tr>
+    <tr><td>Fehlende Pflicht-Attribute</td><td><code>&lt;img&gt;</code> ohne <code>alt</code></td></tr>
+    <tr><td>Falsche Attribute</td><td><code>name</code> bei <code>&lt;ul&gt;</code></td></tr>
+    <tr><td>Unbekannte Elemente/Attribute</td><td>Tippfehler wie <code>&lt;dvi&gt;</code></td></tr>
+    <tr><td>Verschachtelungsfehler</td><td><code>&lt;b&gt;&lt;i&gt;…&lt;/b&gt;&lt;/i&gt;</code></td></tr>
+  </table>
+  <div class="callout warn"><p><b>Valide heisst nicht gut.</b> „Valides HTML“ bedeutet nur, dass Elemente und Attribute <i>richtig verwendet</i> sind, nicht, dass es die <i>passenden</i> sind. Eine Seite nur aus <code>&lt;div&gt;</code>-Elementen kann komplett valide und trotzdem für Screenreader unbrauchbar sein. Die Semantik prüft der Validator nicht.</p></div>
+  <p>SELFHTML nennt zwei HTML-Validatoren des W3C:</p>
+  <ul>
+    <li><b>Klassischer Validator</b> (validator.w3.org): prüft gegen eine <b>DTD</b>, die formale Grammatik von HTML 4 und XHTML.</li>
+    <li><b>Nu Html Checker</b> (validator.w3.org/nu): prüft die heutigen Regeln des HTML Living Standards direkt, ohne DTD. Er beruht auf validator.nu und wurde in diesem Bericht verwendet.</li>
+  </ul>
+  <p>Daneben gibt es Validatoren für andere Sprachen, etwa den <b>CSS Validator</b> des W3C oder einen Validator für RSS-Feeds.</p>
+
+  <h2>2.2 Webseiten auf Barrierefreiheit testen <small>SELFHTML</small></h2>
+  <p><b>Barrierefreiheit</b> heisst, dass alle Menschen eine Website nutzen können: Blinde mit Screenreader, Menschen, die nur die Tastatur benutzen, Menschen mit Sehschwäche oder Farbenblindheit und ältere Menschen. In Deutschland ist sie durch das <b>Barrierefreiheitsstärkungsgesetz</b> seit 28.06.2025 für viele Websites Pflicht. In der Schweiz gelten das Behindertengleichstellungsgesetz und der Standard eCH-0059, ebenfalls auf Basis der WCAG.</p>
+
+  <h3>Die Regeln</h3>
+  <ul>
+    <li><b>WCAG 2.2</b> (Web Content Accessibility Guidelines, W3C): 4 Prinzipien (wahrnehmbar, bedienbar, verständlich, robust), 13 Richtlinien und 86 Erfolgskriterien in den Stufen A, AA und AAA.</li>
+    <li><b>UAAG 2.0</b>: Regeln für Browser und andere Programme, die Inhalte anzeigen.</li>
+  </ul>
+
+  <h3>Automatische Werkzeuge</h3>
+  <table class="t">
+    <tr><th style="width:26%">Werkzeug</th><th>Was es prüft</th></tr>
+    <tr><td>W3C-Validator</td><td>Gültigkeit des HTML; bemängelt fehlende Alternativtexte und fehlerhaftes Markup, nicht aber Tabellenlayouts oder „Div-Suppe“</td></tr>
+    <tr><td>WAVE (WebAIM)</td><td>Markup-Fehler, Kontrast zwischen Text und Hintergrund, versucht die Semantik zu beurteilen; zeichnet Symbole direkt auf die Seite</td></tr>
+    <tr><td>Google Lighthouse</td><td>Performance, Barrierefreiheit, Best Practices und SEO, für Desktop und Handy, mit Punktzahl</td></tr>
+    <tr><td>axe (Deque)</td><td>Barrierefreiheit inkl. Abläufen über mehrere Schritte; bildet auch die Grundlage der Lighthouse-Prüfungen</td></tr>
+  </table>
+  <div class="callout info"><p><b>Grenzen der Automatik:</b> Barrierefreiheit lässt sich nur schwer automatisch testen. Tools liefern lange Listen mit vielen <b>Fehlalarmen</b> (false positives). Ein Tool merkt, <i>dass</i> ein <code>alt</code>-Attribut fehlt, aber nicht, <i>ob</i> der Text das Bild sinnvoll beschreibt oder ob das Bild überhaupt einen Text braucht.</p></div>
+
+  <h3>Was man selbst prüfen kann (nach W3C „Easy Checks“)</h3>
+  <div class="grid3">
+    <div class="card"><span class="tag">HTML</span>
+      <ul class="small">
+        <li><b>Alternativtexte</b> für Bilder</li>
+        <li><b>Sprache</b> mit <code>lang</code>, damit der Screenreader richtig ausspricht</li>
+        <li><b>Seitentitel</b>, wird als Erstes vorgelesen</li>
+        <li><b>Skip-Links</b> zum Hauptinhalt</li>
+        <li><b>Überschriften</b> als Inhaltsverzeichnis</li>
+      </ul></div>
+    <div class="card"><span class="tag">CSS</span>
+      <ul class="small">
+        <li>Verständlich auch <b>ohne CSS</b>?</li>
+        <li>Gut lesbar <b>ausgedruckt</b>?</li>
+        <li>Genug <b>Kontrast</b>, auch bei Eingabefeldern und Diagrammen?</li>
+        <li>Bedienbar mit <b>Zoom</b> und kleinem Fenster?</li>
+      </ul></div>
+    <div class="card"><span class="tag">Formulare</span>
+      <ul class="small">
+        <li>Alles mit der <b>Tab-Taste</b> erreichbar, sinnvolle Reihenfolge?</li>
+        <li><b>Fokus</b> deutlich sichtbar?</li>
+        <li><b>Labels</b> für alle Bedienelemente?</li>
+        <li><b>Pflichtfelder</b> gekennzeichnet?</li>
+      </ul></div>
+  </div>
+  <p class="small">Grundsatz des Artikels: Wo immer möglich <b>Standard-HTML</b> einsetzen und nach dem Prinzip <b>Progressive Enhancement</b> bauen. Neue Technik darf fehlen, ohne dass die Bedienung leidet.</p>
+
+  <h2 class="break" style="margin-top:0">2.3 Die Werkzeuge im Überblick</h2>
+  <table class="t">
+    <tr><th style="width:21%">Werkzeug</th><th style="width:32%">Was es ist und wofür</th><th>So benutzt man es</th></tr>
+    <tr><td>W3C Nu Html Checker<br><span class="muted small">validator.w3.org/nu</span></td>
+      <td>Prüft HTML gegen den HTML-Standard und listet Fehler, Warnungen und Hinweise mit Zeilennummer.</td>
+      <td>Drei Wege (Reiter oben): <b>Check by address</b> (URL der Live-Seite), <b>File upload</b> (<code>index.html</code> hochladen) oder <b>Text input</b> (Code einfügen). Dann „Check“. Tipp: den <i>ersten</i> Fehler zuerst beheben, weil ein Verschachtelungsfehler weitere verdecken kann.</td></tr>
+    <tr><td>W3C CSS Validator<br><span class="muted small">jigsaw.w3.org/css-validator</span></td>
+      <td>Prüft die Syntax von Stylesheets.</td>
+      <td>Gleiche drei Wege. Unter „More options“ das <b>Profil</b> (z. B. CSS level 3 + SVG) und die Warnstufe wählen. Hinkt den Browsern hinterher, darum melden neue Funktionen Fehlalarme.</td></tr>
+    <tr><td>Lighthouse</td>
+      <td>Open-Source-Prüfprogramm von Google: lädt die Seite in einem kontrollierten Chrome und führt rund 100 Prüfungen in 4 Kategorien durch.</td>
+      <td>In Chrome/Edge eingebaut: <b>F12</b> → Reiter „Lighthouse“ → Mobil/Desktop und Kategorien wählen → „Analyze page load“. Läuft auf dem eigenen Rechner, darum hängen die Werte vom Gerät ab.</td></tr>
+    <tr><td>PageSpeed Insights<br><span class="muted small">pagespeed.web.dev</span></td>
+      <td>Lighthouse auf den Servern von Google (vergleichbare Bedingungen) plus Messungen echter Nutzer aus CrUX.</td>
+      <td>URL eingeben → „Analyze“ → zwischen den Reitern <b>Mobile</b> und <b>Desktop</b> wechseln. „Copy Link“ liefert einen teilbaren Bericht.</td></tr>
+    <tr><td>CrUX<br><span class="muted small">Chrome UX Report</span></td>
+      <td>Anonyme Messungen echter Chrome-Nutzer der letzten 28 Tage. Diese Daten nutzt Google auch für das Ranking.</td>
+      <td>Erscheint automatisch oben in PSI, wenn die Seite genug Besucher hat. Bei diesem Projekt: <b>„No Data“</b>.</td></tr>
+  </table>
+</section>
+
+<!-- ════════════════ 3 W3C ════════════════ -->
+<section class="break" id="sec-3">
+  <h1 class="sec"><span class="no">3</span>Aufgabe 1: W3C-Validierung</h1>
+  <p class="sec-lead">Geprüft wurde die Live-Seite <code>https://bootstrap.duneify.com/</code> mit dem Nu Html Checker, Stand Commit <code>40749b1</code>.</p>
+
+  <h2>3.1 Ergebnis vorher</h2>
+  <div class="stats">
+    <div class="stat err"><b>6</b><span><span class="pill err">Error</span> verstösst gegen die Regeln, muss behoben werden</span></div>
+    <div class="stat wrn"><b>11</b><span><span class="pill wrn">Warning</span> erlaubt, aber wahrscheinlich ein Versehen</span></div>
+    <div class="stat inf"><b>32</b><span><span class="pill inf">Info</span> Hinweis, meist zum Schreibstil</span></div>
+  </div>
+
+  <h2>3.2 Die 6 Fehler im Detail</h2>
+
+  <div class="issue">
+    <div class="issue-head"><span class="n">Fehler 1</span><span>Leere Bildquelle beim Katzenbild</span><span class="ln">Zeile 152</span></div>
+    <div class="issue-body">
+      <div class="msg">Bad value "" for attribute "src" on element "img": Must be non-empty.</div>
+      <p><b>Bedeutung:</b> Ein <code>&lt;img&gt;</code> braucht eine Bildquelle. Ein leeres <code>src=""</code> ist ungültig, und manche Browser laden dann sogar die Seite selbst nochmals als „Bild“, also eine unnötige Anfrage. Das echte Katzenbild setzt JavaScript erst nach dem Klick.</p>
+      <p><b>Behebung:</b> ein durchsichtiges 1×1-Pixel-GIF als Platzhalter, direkt im Code als <code>data:</code>-URL (keine zusätzliche Anfrage).</p>
+<pre class="code"><span class="del">- &lt;img id="cat-image" src="" alt="Zufälliges Katzenbild" /&gt;</span><span class="add">+ &lt;img id="cat-image" src="data:image/gif;base64,R0lGODlhAQAB…" alt="Zufälliges Katzenbild"&gt;</span></pre>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-head"><span class="n">Fehler 2</span><span>Bild ganz ohne Quelle im Ladestationen-Dialog</span><span class="ln">Zeile 812</span></div>
+    <div class="issue-body">
+      <div class="msg">Element "img" is missing one or more of the following attributes: "src", "srcset".</div>
+      <p><b>Bedeutung:</b> Gleiches Problem wie bei Fehler 1, nur fehlte das Attribut ganz. Das Luftbild der Station wird erst beim Öffnen des Dialogs gesetzt.</p>
+<pre class="code"><span class="del">- &lt;img id="ev-modal-img" alt="" /&gt;</span><span class="add">+ &lt;img id="ev-modal-img" src="data:image/gif;base64,R0lGODlhAQAB…" alt=""&gt;</span></pre>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-head"><span class="n">Fehler 3–5</span><span><code>aria-label</code> auf Elementen ohne Rolle</span><span class="ln">Zeilen 226, 320, 508</span></div>
+    <div class="issue-body">
+      <div class="msg">The "aria-label" attribute must not be specified on any "div" element unless the element has a "role" value other than "caption", "code", "deletion", "emphasis", "generic", …</div>
+      <p><b>Bedeutung:</b> <code>aria-label</code> gibt einem Element einen Namen für Screenreader. Ein normales <code>&lt;div&gt;</code> hat aber keine Rolle („generic“), und Screenreader lesen Namen von solchen Elementen nicht vor. Die Beschriftung war also <b>wirkungslos</b>. Erst mit einer passenden <code>role</code> sagt der Screenreader z. B. „Kursverlauf, Abbildung“.</p>
+<pre class="code"><span class="c">&lt;!-- Kursverlauf der Kryptowährung: ein Diagramm = Abbildung --&gt;</span>
+<span class="del">- &lt;div id="btc-chart-wrap" class="wallet-chart" aria-label="Kursverlauf"&gt;</span><span class="add">+ &lt;div id="btc-chart-wrap" class="wallet-chart" <span class="hl">role="figure"</span> aria-label="Kursverlauf"&gt;</span>
+<span class="c">&lt;!-- Stundenverlauf (Wetter, scrollbar) und 3D-Karte: benannte Bereiche --&gt;</span>
+<span class="add">+ &lt;div id="weather-scroll" class="mw-scroll" tabindex="0" <span class="hl">role="region"</span> aria-label="Stundenverlauf …"&gt;</span><span class="add">+ &lt;div id="map-3d" class="content-card-map map-3d" <span class="hl">role="region"</span> aria-label="3D-Karte"&gt;</span></pre>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-head"><span class="n">Fehler 6</span><span>Überschrift in einem <code>&lt;span&gt;</code></span><span class="ln">Zeile 559</span></div>
+    <div class="issue-body">
+      <div class="msg">Element "h2" not allowed as child of element "span" in this context. (Suppressing further errors from this subtree.)</div>
+      <p><b>Bedeutung:</b> <code>&lt;span&gt;</code> ist ein Inline-Element und darf nur „Textinhalt“ enthalten. Eine Überschrift ist ein Block-Element, also ein <b>Verschachtelungsfehler</b>. Der Validator hat danach weitere Fehler in diesem Bereich <i>unterdrückt</i>. Darum wurde nach der Korrektur nochmals geprüft. Es kamen keine neuen dazu.</p>
+<pre class="code"><span class="c">&lt;!-- Titelleiste des ÖV-Terminals --&gt;</span>
+<span class="del">- &lt;span class="ps-title"&gt;&lt;span class="tui-ps-icon"&gt;&amp;gt;_&lt;/span&gt;&lt;h2 id="sbb-entry-title"&gt;sbb · Abfahrten …&lt;/h2&gt;&lt;/span&gt;</span><span class="add">+ &lt;div class="ps-title"&gt;&lt;span class="tui-ps-icon"&gt;&amp;gt;_&lt;/span&gt;&lt;h2 id="sbb-entry-title"&gt;sbb · Abfahrten …&lt;/h2&gt;&lt;/div&gt;</span></pre>
+    </div>
+  </div>
+
+  <h2>3.3 Warnungen und Hinweise</h2>
+  <table class="t">
+    <tr><th style="width:8%">Anz.</th><th style="width:30%">Meldung</th><th>Bedeutung und Behebung</th></tr>
+    <tr><td class="num">10</td><td><span class="pill wrn">Warning</span> Section lacks heading</td><td>Ein <code>&lt;section&gt;</code> ist ein eigener Abschnitt und soll eine Überschrift haben, sonst passt <code>&lt;div&gt;</code> besser. <b>Krypto-Karte:</b> Der Name der Währung ist jetzt ein echtes <code>&lt;h2&gt;</code> wie bei den anderen Karten. Per CSS sieht es aus wie vorher, und Screenreader-Nutzer können jetzt zur Karte springen. <b>9 Wetter-Kacheln:</b> von <code>&lt;section&gt;</code> zu <code>&lt;div&gt;</code>, weil sie kleine Bausteine sind und keine eigenen Abschnitte.</td></tr>
+    <tr><td class="num">1</td><td><span class="pill wrn">Warning</span> Empty heading</td><td>Die Überschrift im Ladestationen-Dialog war leer, bis JavaScript sie füllte. Sie hat jetzt den Platzhaltertext „Ladestation“.</td></tr>
+    <tr><td class="num">32</td><td><span class="pill inf">Info</span> Trailing slash on void elements</td><td>Leere Elemente (<code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>) haben kein Ende-Tag. Der Schrägstrich in <code>&lt;input … /&gt;</code> hat in HTML keine Wirkung. Er stammt aus XHTML und kann bei Attributen ohne Anführungszeichen sogar stören. Bei allen 32 Elementen entfernt; in SVG-Grafiken bleibt er, weil er dort richtig ist.</td></tr>
+  </table>
+
+  <h2>3.4 Ergebnis nachher</h2>
+  <div class="stats">
+    <div class="stat ok"><b>0</b><span>Fehler (vorher 6)</span></div>
+    <div class="stat ok"><b>0</b><span>Warnungen (vorher 11)</span></div>
+    <div class="stat ok"><b>0</b><span>Hinweise (vorher 32)</span></div>
+  </div>
+  <div class="callout tip"><p>Behoben in <b>einem Commit</b> <code>42cc74f</code> („fixed the w3c validator errors …“), über GitHub Pages veröffentlicht und <b>live erneut validiert</b>. Antwort des Validators: <i>„Document checking completed. No errors or warnings to show.“</i> Anschliessend wurde im Browser geprüft, dass alles gleich aussieht und funktioniert: Krypto-Titel (gleiche Schrift, kein zusätzlicher Abstand), alle 9 Wetter-Kacheln, Terminal-Titelleiste, Katzenbild lädt, keine Fehler in der Konsole.</p></div>
+
+  <h2>3.5 CSS-Validierung</h2>
+  <p>Geprüft wurde <code>styles.css</code> mit dem W3C CSS Validator, Profil „CSS level 3 + SVG“: <b>37 Fehler, 81 Warnungen</b>. Jede Meldung wurde einzeln überprüft. <b>Alle 37 Fehler sind Fehlalarme.</b> Der CSS-Validator wird langsamer weiterentwickelt als die Browser und kennt mehrere moderne, gültige Funktionen noch nicht.</p>
+  <table class="t">
+    <tr><th style="width:7%">Anz.</th><th style="width:32%">Meldung</th><th>Warum es kein echter Fehler ist</th></tr>
+    <tr><td class="num">21</td><td><span class="pill fp">Fehlalarm</span> Unrecognized at-rule <code>@property</code></td><td><code>@property</code> registriert eigene CSS-Eigenschaften mit Typ, damit sich z. B. Farbverläufe weich animieren lassen (der Himmel der Seite). Läuft in Chrome, Edge, Safari und Firefox.</td></tr>
+    <tr><td class="num">4</td><td><span class="pill fp">Fehlalarm</span> <code>--pg1</code> / <code>--mw-top</code> is not a transition value</td><td>Mit <code>@property</code> registrierte Variablen dürfen in <code>transition</code> stehen. Weil der Validator <code>@property</code> nicht kennt, kennt er auch das nicht.</td></tr>
+    <tr><td class="num">4</td><td><span class="pill fp">Fehlalarm</span> too few values for <code>linear-gradient</code></td><td><code>linear-gradient(#000 0 0)</code> ist die gültige Kurzform „eine Farbe mit zwei Stopps“ aus CSS Images Level 4. Sie wird als Maske für die Glasränder verwendet.</td></tr>
+    <tr><td class="num">3</td><td><span class="pill fp">Fehlalarm</span> Property <code>vector-effect</code> doesn't exist</td><td>Eine SVG-Eigenschaft: Linien bleiben beim Skalieren gleich dick. Gültig im Profil CSS + SVG.</td></tr>
+    <tr><td class="num">2</td><td><span class="pill fp">Fehlalarm</span> <code>var(--ray-rot)</code> is not a <code>repeating-conic-gradient</code> value</td><td>Variablen werden erst im Browser eingesetzt. Ein statischer Prüfer kann ihren Wert nicht kennen.</td></tr>
+    <tr><td class="num">2</td><td><span class="pill fp">Fehlalarm</span> <code>container-type</code> doesn't exist; Parse Error bei <code>cqw</code></td><td>Container Queries: Grössen relativ zum umgebenden Element statt zum Fenster. Seit 2023 in allen Browsern.</td></tr>
+    <tr><td class="num">1</td><td><span class="pill fp">Fehlalarm</span> Property <code>d</code> doesn't exist</td><td><code>d: path(…)</code> animiert die Form eines SVG-Pfads per CSS (das Kopieren-Symbol im ÖV-Terminal).</td></tr>
+  </table>
+  <div style="break-inside:avoid">
+  <h3>Die 81 Warnungen</h3>
+  <ul>
+    <li><b>Herstellerpräfixe</b> wie <code>-webkit-backdrop-filter</code>, <code>-webkit-mask</code>, <code>-webkit-appearance</code> (rund 45 Meldungen). Präfixe sind browserspezifische Varianten einer Eigenschaft. <b>Safari braucht sie</b> für den Glas-Effekt, darum bleiben sie.</li>
+    <li><b>Gleiche Farbe für Hintergrund und Rahmen</b> (13): gewollt, der Rahmen soll unsichtbar sein, aber Platz reservieren.</li>
+    <li><b>CSS-Variablen können nicht statisch geprüft werden</b> (7): reiner Hinweis.</li>
+  </ul>
+  <div class="callout info"><p><b>Entscheidung:</b> Am CSS wurde nichts geändert. Es gibt keine echten Fehler, und die Präfixe sind für Safari nötig. Daran sieht man gut, was SELFHTML über automatische Tests sagt: Ein Werkzeug liefert eine Liste, aber erst ein Mensch entscheidet, was davon ein echtes Problem ist.</p></div>
+  </div>
+</section>
+
+<!-- ════════════════ 4 PAGESPEED ════════════════ -->
+<section class="break" id="sec-4">
+  <h1 class="sec"><span class="no">4</span>Aufgabe 2: PageSpeed Insights</h1>
+  <p class="sec-lead">Getestet am 10.12.2026 auf pagespeed.web.dev mit Lighthouse 13.7.0, nach den Korrekturen aus Aufgabe 1 (Stand <code>42cc74f</code>).</p>
+
+  <h2>4.1 Wie PageSpeed Insights misst</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Felddaten</span>
+      <h3>Was echte Besucher erleben</h3>
+      <p class="small">Messungen echter Chrome-Nutzer aus dem <b>Chrome UX Report (CrUX)</b> über 28 Tage. Diese Daten zählen für Googles Suchranking. Bei dieser Seite: <b>„No Data“</b>, weil es zu wenige Besucher gibt.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Labordaten</span>
+      <h3>Eine simulierte Messung</h3>
+      <p class="small">Lighthouse lädt die Seite einmal unter festen Bedingungen. Das ist wiederholbar und gut, um Ursachen zu finden. <b>Mobil</b> simuliert ein Mittelklasse-Handy mit 4× gedrosselter CPU und langsamem 4G; <b>Desktop</b> eine schnelle Verbindung. Darum ist mobil alles langsamer.</p>
+    </div>
+  </div>
+
+  <h2>4.2 Punktzahlen</h2>
+  <div class="gauges">
+    <div class="lbl">Mobil<small>Handy, 4G</small></div>
+    <div class="gauge" data-score="93">Performance</div>
+    <div class="gauge" data-score="96">Barrierefreiheit</div>
+    <div class="gauge" data-score="100">Best Practices</div>
+    <div class="gauge" data-score="91">SEO</div>
+  </div>
+  <div class="gauges">
+    <div class="lbl">Desktop<small>schnelle Verbindung</small></div>
+    <div class="gauge" data-score="93">Performance</div>
+    <div class="gauge" data-score="96">Barrierefreiheit</div>
+    <div class="gauge" data-score="100">Best Practices</div>
+    <div class="gauge" data-score="91">SEO</div>
+  </div>
+  <div class="scale"><span><i style="background:#ff4e42"></i>0–49 schlecht</span><span><i style="background:#ffa400"></i>50–89 verbesserungswürdig</span><span><i style="background:#0cce6b"></i>90–100 gut</span><span>Neu: „Agentic Browsing“ 1/2 (siehe 4.9)</span></div>
+
+  <h2>4.3 Wie die Performance-Punktzahl entsteht</h2>
+  <p>Die Performance-Punktzahl ist ein <b>gewichteter Mittelwert</b> aus fünf Messwerten. Jeder Messwert wird zuerst auf einer Kurve in 0–100 Punkte umgerechnet, verglichen mit echten Websites aus dem HTTP Archive. Die anderen drei Kategorien sind dagegen der Anteil bestandener Prüfungen, nach Wichtigkeit gewichtet.</p>
+  <div class="weights">
+    <div style="width:30%;background:#6d5fd3">TBT 30 %</div>
+    <div style="width:25%;background:#8b7fe0">LCP 25 %</div>
+    <div style="width:25%;background:#ab9ff2;color:#1e1638">CLS 25 %</div>
+    <div style="width:10%;background:#c9c0f7;color:#1e1638">FCP 10 %</div>
+    <div style="width:10%;background:#e2ddfb;color:#1e1638">SI 10 %</div>
+  </div>
+  <p class="small muted">LCP, CLS und INP sind Googles <b>Core Web Vitals</b>. INP (Interaction to Next Paint) misst, wie schnell die Seite auf einen Klick reagiert. Das Labor kann nicht klicken, darum steht dort TBT als Ersatz.</p>
+
+  <div style="break-inside:avoid">
+  <h2>4.4 Messwerte</h2>
+  <p class="small muted">Balken: grün = gut, orange = verbesserungswürdig, rot = schlecht; der dunkle Strich ist unser Wert.</p>
+  <div id="metrics"></div>
+  </div>
+
+  <h2>4.5 Performance (93): die Hinweise im Detail</h2>
+  <p>Lighthouse listet Möglichkeiten, die Seite schneller zu machen, mit einer geschätzten Ersparnis. 13 Performance-Prüfungen sind bestanden. Diese Punkte sind offen:</p>
+
+  <div class="card">
+    <span class="tag">Grösster Hebel · mobil ≈ 1.45 s, Desktop ≈ 0.53 s</span>
+    <h3>Render-blocking requests</h3>
+    <p class="small"><b>Was dahintersteckt:</b> Steht ein Stylesheet oder ein normales <code>&lt;script&gt;</code> im <code>&lt;head&gt;</code>, zeichnet der Browser <i>nichts</i>, bis die Datei geladen und ausgeführt ist. Der Bildschirm bleibt so lange weiss.</p>
+    <p class="small"><b>Bei uns:</b> <code>styles.css</code> (50 KiB), <code>app.js</code> (74 KiB), Highcharts (129 KiB) und GSAP/ScrollTrigger (42 KiB).</p>
+<pre class="code"><span class="c">&lt;!-- Lösung: defer = parallel laden, erst nach dem HTML ausführen (Reihenfolge bleibt) --&gt;</span>
+<span class="del">- &lt;script src="app.js"&gt;&lt;/script&gt;</span><span class="add">+ &lt;script src="app.js" <span class="hl">defer</span>&gt;&lt;/script&gt;</span>
+<span class="c">&lt;!-- async = laden und sofort ausführen, sobald da (Reihenfolge egal) --&gt;</span></pre>
+    <p class="small" style="margin-top:4pt">Dazu: <b>Critical CSS</b>, also nur das CSS für den ersten Bildschirm direkt in den <code>&lt;head&gt;</code> schreiben und den Rest später laden.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">≈ 174 KiB</span>
+      <h3>Reduce unused JavaScript</h3>
+      <p class="small">Code, der beim ersten Aufruf gar nicht läuft. <b>Highcharts:</b> 107 von 128 KiB ungenutzt, denn der Kursverlauf ist zu Beginn zu. <b>app.js:</b> 44 von 72 KiB, <b>Leaflet:</b> 23 von 36 KiB.</p>
+      <p class="small"><b>Lösung:</b> <b>Lazy Loading</b>, also Bibliotheken erst laden, wenn man sie braucht, z. B. Highcharts beim Öffnen des Kursverlaufs.</p>
+    </div>
+    <div class="card">
+      <span class="tag">≈ 58 KiB</span>
+      <h3>Reduce unused CSS</h3>
+      <p class="small"><b>bootstrap.min.css:</b> 21 von 22 KiB ungenutzt, weil fast alles eigenes Design ist. <b>styles.css:</b> 37 von 49 KiB, denn vieles wird erst bei Dialogen, im hellen Modus usw. gebraucht.</p>
+      <p class="small"><b>Lösung:</b> Ein Werkzeug wie <b>PurgeCSS</b> sucht im HTML/JS, welche Klassen vorkommen, und löscht den Rest.</p>
+    </div>
+    <div class="card">
+      <span class="tag">12 + 23 KiB</span>
+      <h3>Minify CSS / JavaScript</h3>
+      <p class="small"><b>Minifizieren</b> entfernt Kommentare, Leerzeichen und kürzt Namen. Unsere Dateien sind absichtlich lesbar und kommentiert (Schulprojekt).</p>
+      <p class="small"><b>Lösung:</b> beim Veröffentlichen automatisch eine verkleinerte Kopie erzeugen (z. B. esbuild, Terser, cssnano). Im Repository bleibt die lesbare Fassung.</p>
+    </div>
+    <div class="card">
+      <span class="tag">166 KiB</span>
+      <h3>Use efficient cache lifetimes</h3>
+      <p class="small">Der HTTP-Header <code>Cache-Control: max-age=…</code> sagt dem Browser, wie lange er eine Datei wiederverwenden darf, ohne neu zu fragen. <b>GitHub Pages</b> setzt fest <b>10 Minuten</b>.</p>
+      <p class="small"><b>Lösung:</b> Dank <b>Cache-Busting</b> (<code>?v=2026-12-10i</code> im Link gilt als neue Datei) wäre ein Jahr Cache sicher. GitHub Pages erlaubt aber keine eigenen Header; dafür bräuchte es ein <b>CDN</b> wie Cloudflare davor.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Nur Desktop · CLS 0.123</span>
+      <h3>Layout shift culprits</h3>
+      <p class="small">Inhalt verschiebt sich, nachdem er schon sichtbar war. Man will z. B. auf etwas klicken und trifft etwas anderes. Bei uns springt die erste Kartenreihe (0.122), wenn der Kryptopreis geladen ist und die Preis-Pillen ihre endgültige Grösse bekommen.</p>
+      <p class="small"><b>Lösung:</b> Platz vorab reservieren, z. B. eine feste <code>min-height</code> für die Preiszeile.</p>
+    </div>
+    <div class="card">
+      <span class="tag">jQuery 32 ms · app.js 31 ms</span>
+      <h3>Forced reflow</h3>
+      <p class="small"><b>Reflow</b> heisst, der Browser rechnet Lage und Grösse aller Elemente neu aus. <i>Erzwungen</i> wird er, wenn JavaScript erst einen Stil ändert und gleich danach eine Grösse wie <code>offsetHeight</code> abfragt.</p>
+      <p class="small"><b>Lösung:</b> zuerst alles lesen, dann alles schreiben, gebündelt in <code>requestAnimationFrame</code>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Kette</span>
+      <h3>Network dependency tree</h3>
+      <p class="small">Datei A muss geladen sein, bevor der Browser von Datei B überhaupt weiss: <b>HTML → Google-Fonts-CSS → Schriftdatei</b>. Jede Stufe kostet eine Wartezeit.</p>
+      <p class="small"><b>Lösung:</b> <code>preconnect</code> (Verbindung früh öffnen) ist schon gesetzt. Dazu Schriften selbst hosten oder mit <code>&lt;link rel="preload"&gt;</code> früh anfordern.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Fremdserver</span>
+      <h3>Image delivery · Modern HTTP</h3>
+      <p class="small">Bilder in <b>WebP/AVIF</b> sind 25–50 % kleiner als JPEG/PNG. <b>HTTP/2 und 3</b> übertragen viele Dateien parallel über eine Verbindung, HTTP/1.1 nicht.</p>
+      <p class="small"><b>Bei uns:</b> betrifft nur die Kartenkacheln von Esri (JPEG über HTTP/1.1), also nicht beeinflussbar, höchstens durch einen anderen Kartenanbieter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="break">
+  <h2 style="margin-top:0">4.6 Barrierefreiheit (96)</h2>
+  <div class="card">
+    <span class="tag" style="color:var(--bad)">Nicht bestanden</span>
+    <h3>Farbkontrast zu gering</h3>
+    <p class="small">Der Link <b>„Streamline Core Solid“</b> in der Fusszeile (Quellenangabe der Icons) hebt sich zu wenig vom Hintergrund ab.</p>
+    <p class="small"><b>Kontrastverhältnis:</b> Es misst den Helligkeitsunterschied zwischen Text und Hintergrund, von 1 : 1 (gleiche Farbe) bis 21 : 1 (Schwarz auf Weiss). WCAG AA verlangt mindestens <b>4.5 : 1</b> für normalen Text und <b>3 : 1</b> für grossen Text (ab 24 px bzw. 18.66 px fett).</p>
+    <p class="small"><b>Lösung:</b> Link dunkler bzw. im dunklen Modus heller färben, z. B. in der Textfarbe mit Unterstreichung.</p>
+  </div>
+  <p><b>72 Prüfungen bestanden</b>, u. a. Alternativtexte, <code>lang</code>-Attribut, Beschriftungen aller Formularfelder und Buttons, gültige ARIA-Attribute und eine sinnvolle Überschriften-Reihenfolge. Die Korrekturen aus Aufgabe 1 (ARIA-Rollen, echte Überschrift bei der Krypto-Karte) wirken hier direkt.</p>
+  <h3>10 Punkte, die Lighthouse nicht automatisch prüfen kann</h3>
+  <p class="small">Lighthouse schreibt selbst, dass diese Punkte <b>von Hand</b> geprüft werden müssen. Das bestätigt die Aussage von SELFHTML.</p>
+  <table class="t plain small">
+    <tr><th style="width:44%">Prüfpunkt</th><th>So testet man es von Hand</th></tr>
+    <tr><td>Bedienelemente per Tastatur erreichbar</td><td>Nur mit <kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> durch die Seite gehen: Kommt man überall hin?</td></tr>
+    <tr><td>Elemente zeigen Zweck und Zustand</td><td>Ist erkennbar, was ein Schalter tut und ob er an oder aus ist?</td></tr>
+    <tr><td>Logische Tab-Reihenfolge</td><td>Springt der Fokus in Lesereihenfolge oder kreuz und quer?</td></tr>
+    <tr><td>Sichtbare Reihenfolge = Reihenfolge im Code</td><td>CSS darf die Anordnung nicht so ändern, dass Screenreader etwas anderes vorlesen, als man sieht.</td></tr>
+    <tr><td>Fokus wird nicht gefangen</td><td>Kommt man aus Dialogen, Karten oder Menüs per Tastatur wieder heraus (<kbd>Esc</kbd>)?</td></tr>
+    <tr><td>Fokus auf neuen Inhalten</td><td>Öffnet sich ein Dialog, landet der Fokus darin?</td></tr>
+    <tr><td>Landmark-Elemente</td><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code> vorhanden? Screenreader können dazwischen springen.</td></tr>
+    <tr><td>Versteckte Inhalte ausgeblendet</td><td>Unsichtbare Elemente dürfen nicht vorgelesen werden (<code>hidden</code>, <code>aria-hidden</code>).</td></tr>
+    <tr><td>Eigene Bedienelemente haben Labels und Rollen</td><td>Selbstgebaute Schalter, Listen usw. brauchen Namen und eine passende <code>role</code>.</td></tr>
+  </table>
+
+  <div class="grid2" style="break-inside:avoid">
+    <div>
+      <h2>4.7 Best Practices (100)</h2>
+      <p class="small">Alle 14 Prüfungen bestanden:</p>
+      <ul class="small">
+        <li>HTTPS, HTTP wird auf HTTPS umgeleitet</li>
+        <li>keine Fehler in der Konsole und im Issues-Panel</li>
+        <li>keine veralteten Schnittstellen, keine Drittanbieter-Cookies</li>
+        <li>keine Abfrage von Standort oder Benachrichtigungen beim Laden</li>
+        <li>Einfügen in Eingabefelder erlaubt</li>
+        <li>Bilder im richtigen Seitenverhältnis und in passender Auflösung</li>
+        <li>Doctype und Zeichensatz korrekt, gültige Source Maps</li>
+      </ul>
+    </div>
+    <div>
+      <h2>4.8 SEO (91)</h2>
+      <p class="small"><span class="pill err">Nicht bestanden</span> <b>Meta-Description fehlt.</b> Der kurze Text unter dem Link in den Google-Ergebnissen. Er beeinflusst das Ranking nicht direkt, aber ein guter Text bringt mehr Klicks. Ohne ihn nimmt Google irgendeinen Text der Seite.</p>
+<pre class="code">&lt;meta name="description" content="Dashboard mit Live-Daten: Katzenbilder, Kryptopreise, Zürcher Wetter, Ladestationen, Karte und ÖV."&gt;</pre>
+      <p class="small" style="margin-top:4pt">10 Prüfungen bestanden: <code>&lt;title&gt;</code>, indexierbar, HTTP-Status OK, <code>robots.txt</code> gültig, Links beschriftet und verfolgbar, Bilder mit <code>alt</code>, gültige <code>hreflang</code>, <code>rel=canonical</code> und strukturierte Daten.</p>
+    </div>
+  </div>
+
+  <h2>4.9 Agentic Browsing (neu)</h2>
+  <p class="small">Neue Kategorie in Lighthouse 13: Kann ein <b>KI-Agent</b>, also ein Programm, das Websites selbständig bedient, die Seite zuverlässig benutzen? Zurzeit gibt es nur eine Teilwertung. Ergebnis 1 von 2, weil der Layout-Sprung (CLS) einen Agenten das Falsche anklicken lassen kann.</p>
+</section>
+
+<!-- ════════════════ 5 GLOSSAR ════════════════ -->
+<section class="break" id="sec-5">
+  <h1 class="sec"><span class="no">5</span>Glossar</h1>
+  <p class="sec-lead">Alle Fachbegriffe aus diesem Bericht: was sie bedeuten und wofür man sie braucht.</p>
+
+  <h2>Organisationen und Regeln</h2>
+  <table class="t">
+    <tr><th style="width:23%">Begriff</th><th>Erklärung</th></tr>
+    <tr><td>W3C</td><td>World Wide Web Consortium: entwickelt die Web-Standards (CSS, Barrierefreiheit; HTML gemeinsam mit der WHATWG) und betreibt die Validatoren.</td></tr>
+    <tr><td>HTML Living Standard</td><td>Die aktuelle HTML-Spezifikation. Es gibt kein „HTML6“; der Standard wird laufend ergänzt.</td></tr>
+    <tr><td>DTD</td><td>Document Type Definition: formale Grammatik von HTML 4/XHTML. In HTML5 schaltet <code>&lt;!DOCTYPE html&gt;</code> nur noch den Standardmodus des Browsers ein.</td></tr>
+    <tr><td>WCAG A / AA / AAA</td><td>Stufen der Erfolgskriterien: A = Minimum, AA = übliches Ziel von Gesetzen, AAA = sehr streng.</td></tr>
+    <tr><td>BFSG / BITV / eCH-0059</td><td>Gesetz bzw. Verordnung zur Barrierefreiheit in Deutschland; eCH-0059 ist der Schweizer Standard für Behörden. Alle beruhen auf WCAG.</td></tr>
+  </table>
+
+  <h2>Barrierefreiheit</h2>
+  <table class="t">
+    <tr><th style="width:23%">Begriff</th><th>Erklärung</th></tr>
+    <tr><td>Screenreader</td><td>Software, die die Seite für blinde Menschen vorliest und Sprünge zwischen Überschriften, Bereichen und Links erlaubt (VoiceOver, NVDA, JAWS).</td></tr>
+    <tr><td>Semantisches HTML</td><td>Das Element verwenden, das das Richtige <i>bedeutet</i>: <code>&lt;button&gt;</code> für Knöpfe, <code>&lt;h2&gt;</code> für Überschriften, <code>&lt;nav&gt;</code> für Navigation.</td></tr>
+    <tr><td>WAI-ARIA</td><td>Zusatz-Attribute für das, was HTML allein nicht beschreiben kann: <code>role</code> (was etwas <i>ist</i>), <code>aria-label</code> (Name), <code>aria-expanded</code> u. a. (Zustand). Erste Regel: kein ARIA, wenn ein HTML-Element es schon kann.</td></tr>
+    <tr><td>Landmark</td><td>Bereiche, die Screenreader auflisten: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code> und benannte <code>region</code>s.</td></tr>
+    <tr><td>Kontrastverhältnis</td><td>Helligkeitsverhältnis zwischen Text und Hintergrund (1 : 1 bis 21 : 1). AA: mind. 4.5 : 1 bzw. 3 : 1 für grossen Text.</td></tr>
+    <tr><td>Skip-Link</td><td>Versteckter Link „Zum Inhalt springen“, der beim ersten <kbd>Tab</kbd> erscheint.</td></tr>
+    <tr><td>Progressive Enhancement</td><td>Zuerst eine funktionierende Basis mit HTML bauen, dann CSS und JS darauf setzen. Ältere Browser bekommen weniger Schmuck, aber nichts geht kaputt.</td></tr>
+    <tr><td>False Positive</td><td>Fehlalarm: Ein Werkzeug meldet ein Problem, das keines ist (z. B. <code>@property</code> im CSS-Validator).</td></tr>
+  </table>
+
+  <h2 class="break" style="margin-top:0">Performance</h2>
+  <table class="t">
+    <tr><th style="width:23%">Begriff</th><th>Erklärung</th></tr>
+    <tr><td>Render-blocking</td><td>Dateien, bis zu deren Ankunft der Browser nichts zeichnet. <code>defer</code>/<code>async</code> heben das bei Skripten auf.</td></tr>
+    <tr><td>Critical CSS</td><td>Nur das CSS für den ersten sichtbaren Bildschirm, direkt im <code>&lt;head&gt;</code>.</td></tr>
+    <tr><td>Lazy Loading</td><td>Etwas erst laden, wenn es gebraucht wird: <code>&lt;img loading="lazy"&gt;</code> oder ein Skript erst beim Öffnen einer Funktion.</td></tr>
+    <tr><td>Minifizieren</td><td>Kommentare, Leerzeichen und lange Namen entfernen, um Dateien zu verkleinern.</td></tr>
+    <tr><td>Cache / Cache-Control</td><td>Der Browser speichert Dateien zwischen; der Header bestimmt, wie lange, z. B. <code>max-age=31536000</code> = ein Jahr.</td></tr>
+    <tr><td>Cache-Busting</td><td>Eine geänderte Adresse (<code>?v=…</code>) gilt als neue Datei, so kommt die neue Version trotz Cache sofort an.</td></tr>
+    <tr><td>CDN</td><td>Content Delivery Network: Server weltweit liefern Dateien vom nächstgelegenen Ort (z. B. jsDelivr, Cloudflare).</td></tr>
+    <tr><td>HTTP/1.1 · HTTP/2 · HTTP/3</td><td>Versionen des Übertragungsprotokolls; ab HTTP/2 laufen viele Dateien parallel über eine Verbindung.</td></tr>
+    <tr><td>Reflow</td><td>Der Browser berechnet Lage und Grösse der Elemente neu. „Erzwungen“, wenn JS schreibt und sofort wieder liest.</td></tr>
+    <tr><td>preconnect / preload</td><td><code>preconnect</code> öffnet früh eine Verbindung zu einem Server, <code>preload</code> lädt eine bekannte Datei früh.</td></tr>
+    <tr><td>WebP / AVIF</td><td>Moderne Bildformate, deutlich kleiner als JPEG/PNG bei gleicher Qualität.</td></tr>
+    <tr><td>Source Map</td><td>Datei, die verkleinerten Code wieder dem lesbaren Original zuordnet (zur Fehlersuche).</td></tr>
+  </table>
+
+  <h2>SEO</h2>
+  <table class="t">
+    <tr><th style="width:23%">Begriff</th><th>Erklärung</th></tr>
+    <tr><td>SEO</td><td>Search Engine Optimization: die Seite so bauen, dass Suchmaschinen sie gut finden, verstehen und anzeigen.</td></tr>
+    <tr><td>Meta-Description</td><td>Kurzbeschreibung im <code>&lt;head&gt;</code>, erscheint als Text unter dem Link in den Suchergebnissen.</td></tr>
+    <tr><td>Indexierung</td><td>Die Suchmaschine speichert die Seite, um sie in Ergebnissen zu zeigen. <code>noindex</code> würde das verbieten.</td></tr>
+    <tr><td>robots.txt</td><td>Datei im Hauptverzeichnis: welche Pfade Suchmaschinen abrufen dürfen.</td></tr>
+    <tr><td>rel="canonical"</td><td>„Das Original dieser Seite ist unter dieser Adresse.“ Verhindert Duplikate (z. B. github.io-Adresse vs. eigene Domain).</td></tr>
+    <tr><td>hreflang</td><td>Verknüpft Sprachversionen einer Seite miteinander.</td></tr>
+    <tr><td>Strukturierte Daten</td><td>Unsichtbares JSON-LD, das sagt „das ist ein Rezept/Event/Produkt“, für Sterne, Daten usw. in den Ergebnissen.</td></tr>
+  </table>
+</section>
+
+<!-- ════════════════ 6 FAZIT ════════════════ -->
+<section class="break" id="sec-6">
+  <h1 class="sec"><span class="no">6</span>Fazit und Empfehlungen</h1>
+  <p class="sec-lead">Die Seite ist valide, schnell im Reagieren und in allen vier Kategorien im grünen Bereich. Diese Massnahmen würden sie weiter verbessern, sortiert nach Aufwand und Wirkung.</p>
+  <table class="t">
+    <tr><th style="width:5%">#</th><th style="width:38%">Massnahme</th><th style="width:13%">Aufwand</th><th>Wirkung</th></tr>
+    <tr><td>1</td><td>Meta-Description ergänzen</td><td><span class="pill ok">1 Zeile</span></td><td>SEO 91 → 100, besserer Text in Suchergebnissen</td></tr>
+    <tr><td>2</td><td>Kontrast des Fusszeilen-Links erhöhen</td><td><span class="pill ok">1 CSS-Regel</span></td><td>Barrierefreiheit 96 → 100, besser lesbar</td></tr>
+    <tr><td>3</td><td>Platz für die Kryptopreis-Zeile reservieren</td><td><span class="pill ok">klein</span></td><td>CLS Desktop 0.123 → ~0, nichts springt mehr; Agentic Browsing 2/2</td></tr>
+    <tr><td>4</td><td>Skripte mit <code>defer</code> laden</td><td><span class="pill wrn">mittel</span></td><td>bis ~1.4 s schneller sichtbar auf dem Handy (Render-blocking)</td></tr>
+    <tr><td>5</td><td>Highcharts erst beim Öffnen des Kursverlaufs laden</td><td><span class="pill wrn">mittel</span></td><td>≈ 129 KiB weniger beim Start</td></tr>
+    <tr><td>6</td><td>Ungenutztes Bootstrap-CSS entfernen, Dateien minifizieren</td><td><span class="pill wrn">Build-Schritt</span></td><td>≈ 90 KiB weniger</td></tr>
+    <tr><td>7</td><td>CDN mit langen Cache-Zeiten vor GitHub Pages</td><td><span class="pill err">gross</span></td><td>Wiederholte Besuche laden fast nichts mehr neu</td></tr>
+  </table>
+
+  <h2>Was ich gelernt habe</h2>
+  <div class="grid3">
+    <div class="card soft"><span class="tag">Validator</span><p class="small">Fehler hängen zusammen: Ein einziger Verschachtelungsfehler kann weitere verdecken. Darum zuerst den ersten Fehler beheben und nach jeder Korrektur neu prüfen.</p></div>
+    <div class="card soft"><span class="tag">Werkzeuge</span><p class="small">Kein Werkzeug ist vollständig. Der CSS-Validator meldete 37 Fehlalarme, Lighthouse nennt 10 Punkte, die nur ein Mensch prüfen kann.</p></div>
+    <div class="card soft"><span class="tag">Zusammenhang</span><p class="small">Validität, Barrierefreiheit und Performance hängen zusammen: Die ARIA-Korrekturen aus Aufgabe 1 verbessern direkt das Ergebnis der Barrierefreiheit in Aufgabe 2.</p></div>
+  </div>
+
+  <div class="end" id="sec-7">
+    <span class="tag" style="color:#cfc6ff">Anhang</span>
+    <dl class="kv" style="margin-top:4pt">
+      <dt style="color:#a9a9b8">Website</dt><dd><b>https://bootstrap.duneify.com</b></dd>
+      <dt style="color:#a9a9b8">HTML-Validator</dt><dd>validator.w3.org/nu/?doc=https://bootstrap.duneify.com/</dd>
+      <dt style="color:#a9a9b8">CSS-Validator</dt><dd>jigsaw.w3.org/css-validator (Profil CSS3 + SVG)</dd>
+      <dt style="color:#a9a9b8">PSI-Bericht</dt><dd>pagespeed.web.dev/analysis/https-bootstrap-duneify-com/buuq1x31aelo7bonsj3x1q</dd>
+      <dt style="color:#a9a9b8">Commits</dt><dd><code style="background:rgba(255,255,255,.1);color:#fff">40749b1</code> geprüfter Stand vorher · <code style="background:rgba(255,255,255,.1);color:#fff">42cc74f</code> Korrekturen</dd>
+      <dt style="color:#a9a9b8">Rohdaten</dt><dd>docs/testbericht/w3c-html-vorher.json, w3c-html-nachher.json, w3c-css.json</dd>
+      <dt style="color:#a9a9b8">Quellen</dt><dd>wiki.selfhtml.org/wiki/Validator · wiki.selfhtml.org/wiki/Barrierefreiheit/Webseiten_auf_Barrierefreiheit_testen</dd>
+    </dl>
+  </div>
+</section>
+
+<script>
+  // Score-Ringe (Lighthouse-Farben)
+  document.querySelectorAll('.gauge').forEach((g) => {
+    const s = +g.dataset.score;
+    const c = s >= 90 ? '#0cce6b' : s >= 50 ? '#ffa400' : '#ff4e42';
+    const bg = s >= 90 ? '#e5f9ee' : s >= 50 ? '#fff3e0' : '#ffeceb';
+    const txt = s >= 90 ? '#008a46' : s >= 50 ? '#c25e00' : '#c7221f';
+    const r = 30, L = 2 * Math.PI * r;
+    g.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="${r}" fill="${bg}" stroke="${c}" stroke-opacity=".18" stroke-width="6"/>` +
+      `<circle cx="36" cy="36" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${L * s / 100} ${L}" transform="rotate(-90 36 36)"/>` +
+      `<text x="36" y="42" text-anchor="middle" font-family="Ubuntu" font-weight="700" font-size="19" fill="${txt}">${s}</text></svg>`);
+  });
+  // Messwerte mit Schwellen (gut / mittel / schlecht)
+  const M = [
+    ['First Contentful Paint', 'Erster Inhalt sichtbar', 's', 1.8, 3.0, 2.4, 0.8, 6],
+    ['Largest Contentful Paint', 'Grösstes Element fertig', 's', 2.5, 4.0, 2.4, 0.8, 6],
+    ['Total Blocking Time', 'Zeit, in der JS blockiert', 'ms', 200, 600, 20, 10, 900],
+    ['Cumulative Layout Shift', 'Wie stark Inhalt springt', '', 0.1, 0.25, 0, 0.123, 0.4],
+    ['Speed Index', 'Wie schnell sich der Bildschirm füllt', 's', 3.4, 5.8, 3.8, 1.4, 8],
+  ];
+  const rate = (v, g, m) => v <= g ? ['gut', '#0b9f57'] : v <= m ? ['mittel', '#c77800'] : ['schlecht', '#d93b30'];
+  const bar = (label, v, g, m, max, unit) => {
+    const [t, col] = rate(v, g, m); const p = (x) => Math.min(100, x / max * 100);
+    return `<div class="mbar">${label}<div class="track"><i style="width:${p(g)}%;background:#bfeed4"></i><i style="width:${p(m) - p(g)}%;background:#ffe2b0"></i><i style="flex:1;background:#fcd0cc"></i>` +
+      `<span class="mark" style="left:calc(${p(v)}% - 1.2pt)"></span></div><span class="val">${v}${unit ? ' ' + unit : ''}<em style="color:${col}">${t}</em></span></div>`;
+  };
+  document.getElementById('metrics').innerHTML = M.map(([n, d, u, g, m, mob, desk, max]) =>
+    `<div class="metric"><div class="name"><b>${n}</b><span>${d} · gut ≤ ${g}${u ? ' ' + u : ''}</span></div>${bar('Mobil', mob, g, m, max, u)}${bar('Desktop', desk, g, m, max, u)}</div>`).join('');
+  // Seitenzahlen im Inhaltsverzeichnis (zweiter Durchlauf setzt sie über den URL-Hash)
+  try {
+    const pages = JSON.parse(decodeURIComponent(location.hash.slice(1)) || '{}');
+    document.querySelectorAll('#toc li').forEach((li) => { const p = pages[li.dataset.to]; if (p) li.querySelector('.tp').textContent = p; });
+  } catch (e) { /* erster Durchlauf: ohne Seitenzahlen */ }
+</script>
+</body>
+</html>

@@ -113,8 +113,8 @@ LCP, CLS und INP (Reaktionszeit, gibt es nur in den Felddaten) sind Googles **Co
 
 | Hinweis | Was dahintersteckt | Bei dieser Seite | Mögliche Korrektur (nicht umgesetzt) |
 |---|---|---|---|
-| **Render-blocking requests** (mobil ca. 1.45 s, Desktop 0.53 s) | CSS und JavaScript im `<head>` ohne `defer` halten das Zeichnen an, bis sie geladen und ausgeführt sind. | `styles.css` (50 KiB), `app.js` (74 KiB), Highcharts (129 KiB), GSAP/ScrollTrigger | Skripte mit `defer` laden; Highcharts erst holen, wenn der Kursverlauf geöffnet wird; wichtiges CSS direkt einbetten („Critical CSS“). |
-| **Reduce unused JavaScript** (≈ 174 KiB) | Code, der beim ersten Aufruf gar nicht läuft | Highcharts ist zu 107 von 128 KiB ungenutzt, `app.js` zu 44 von 72 KiB, Leaflet zu 23 von 36 KiB. | Bibliotheken erst bei Bedarf laden (Lazy Loading), Code aufteilen |
+| **Render-blocking requests** (mobil ca. 1.45 s, Desktop 0.53 s) | Stylesheets im `<head>` blockieren das Zeichnen; normale `<script>`-Tags ohne `defer`/`async` halten den HTML-Parser an, bis sie geladen und ausgeführt sind. | `styles.css`, `app.js`, Highcharts, GSAP/ScrollTrigger. Die Skripte stehen am Ende des `<body>`, werden aber synchron geladen. | Skripte mit `defer` laden; CSS für den ersten Bildschirm direkt einbetten („Critical CSS“). |
+| **Reduce unused JavaScript** (≈ 174 KiB) | Code, der beim ersten Aufruf gar nicht läuft | Highcharts ist zu 107 von 128 KiB ungenutzt (es wird beim Start für die Wetterdiagramme gebraucht, aber nur teilweise), `app.js` zu 44 von 72 KiB, Leaflet zu 23 von 36 KiB. | Bibliotheken erst bei Bedarf laden (Lazy Loading), Code aufteilen |
 | **Reduce unused CSS** (≈ 58 KiB) | CSS-Regeln, die auf der Startansicht nicht greifen | `bootstrap.min.css` ist zu 21 von 22 KiB ungenutzt, weil fast alles eigenes Design ist. `styles.css` ist zu 37 von 49 KiB ungenutzt, weil vieles erst bei Dialogen, im hellen Modus usw. gebraucht wird. | Ungenutztes Bootstrap-CSS beim Build entfernen (z. B. PurgeCSS) |
 | **Minify CSS / JavaScript** (12 + 23 KiB) | Kommentare und Leerzeichen kosten Bytes. | `styles.css` und `app.js` sind absichtlich lesbar mit deutschen Kommentaren, weil es ein Schulprojekt ist. | Beim Veröffentlichen eine verkleinerte Kopie erzeugen |
 | **Use efficient cache lifetimes** (166 KiB) | Wie lange darf der Browser Dateien zwischenspeichern, ohne neu zu fragen? | GitHub Pages erlaubt nur 10 Minuten. Bei den Esri-Kartenkacheln ist es 1 Tag. | Wegen `?v=…` in den Links wären lange Cachezeiten unproblematisch. GitHub Pages erlaubt aber keine eigenen Header; dafür bräuchte es ein CDN wie Cloudflare. |
@@ -154,11 +154,11 @@ Alle 14 Prüfungen bestanden:
 
 #### Agentic Browsing (neu)
 
-Diese neue Kategorie prüft, ob KI-Agenten die Seite gut bedienen können. Zurzeit gibt es nur eine Teilwertung. 1 von 2 Punkten, weil der Layout-Sprung (CLS) auch Agenten verwirren kann.
+Diese neue Kategorie prüft, ob KI-Agenten die Seite gut bedienen können. In der Desktop-Messung: 1 von 2. Die Kategorie ist nicht Teil der Aufgabe.
 
 ### 2.4 Fazit
 
-Die Seite ist schnell und reagiert sofort (TBT 10–20 ms, Best Practices 100). Das grösste Potenzial liegt bei der **Ladekette auf dem Handy**: Render-blockierende Skripte und vor allem Highcharts, das beim Start komplett geladen, aber erst später gebraucht wird. Accessibility und SEO lassen sich mit je einer kleinen Änderung auf 100 bringen: Kontrast des Fusszeilen-Links und Meta-Description.
+Die Seite ist schnell und reagiert sofort (TBT 10–20 ms, Best Practices 100). Das grösste Potenzial liegt bei der **Ladekette auf dem Handy**: Render-blockierende Dateien und ungenutzter Code, vor allem in Highcharts. Accessibility und SEO lassen sich mit je einer kleinen Änderung auf 100 bringen: Kontrast des Fusszeilen-Links und Meta-Description.
 
 ---
 
